@@ -1,0 +1,26 @@
+{{- $page := . -}}
+{{- $standalone := false -}}
+{{- if reflect.IsMap . -}}
+  {{- $page = .page -}}
+  {{- $standalone = true -}}
+{{- end -}}
+{{- $sections := $page.Params.pageSections -}}
+{{- if not $standalone }}
+<main data-editable="array" data-prop="pageSections" data-component-key="_component" data-id-key="_component" data-pagefind-body>
+{{- else if $sections }}
+<div data-editable="array" data-prop="pageSections" data-component-key="_component" data-id-key="_component">
+{{- end }}
+  {{ range $sections }}
+    {{ $segments := split ._component "/" }}
+    {{ $path := printf "components/%s/%s.html" ._component (index $segments (sub (len $segments) 1)) }}
+    <div data-editable="array-item" data-component="{{ ._component }}" data-id="{{ ._component }}">
+      {{ if templates.Exists (printf "partials/%s" $path) }}
+        {{ partial $path (merge . (dict "useDefaultEditableBinding" true)) }}
+      {{ end }}
+    </div>
+  {{ end }}
+{{- if not $standalone }}
+</main>
+{{- else if $sections }}
+</div>
+{{- end }}

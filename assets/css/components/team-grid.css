@@ -1,0 +1,13 @@
+  @layer page-sections {
+    .team-grid-heading {
+      margin-bottom: var(--spacing-sm);
+    }
+
+    .team-grid-subtext {
+      margin-top: 0;
+    }
+
+    .team-grid-grid {
+      margin-top: var(--spacing-xl);
+    }
+  }

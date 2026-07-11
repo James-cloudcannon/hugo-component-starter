@@ -1,0 +1,107 @@
+{{- $background := .background | default dict -}}
+{{- $bgType := $background.type | default "image" -}}
+{{- $positionVertical := $background.positionVertical | default "top" -}}
+{{- $positionHorizontal := $background.positionHorizontal | default "center" -}}
+{{- $priority := eq true ($background.priority | default false) -}}
+{{- $imageSource := $background.imageSource | default "" -}}
+{{- $imageAlt := $background.imageAlt | default "" -}}
+{{- $videoSource := $background.videoSource | default "" -}}
+{{- $overlay := float ($background.overlay | default 0) -}}
+{{- $colorScheme := .colorScheme | default "inherit" -}}
+{{- $showBeforeAfter := true -}}
+{{- if isset . "showBeforeAfter" -}}
+  {{- $showBeforeAfter = eq true .showBeforeAfter -}}
+{{- end -}}
+{{- $link := .link | default "" -}}
+{{- $isPopoverLink := hasPrefix $link "^" -}}
+{{- $rounded := eq true (.rounded | default false) -}}
+{{- $border := eq true (.border | default false) -}}
+{{- $id := .id | default "" -}}
+{{- if and (eq $id "") .label -}}
+  {{- $id = trim (replaceRE "[^a-z0-9]+" "-" (lower .label)) "-" -}}
+{{- end -}}
+{{- $useDefault := eq true (.useDefaultEditableBinding | default false) -}}
+{{- $effectiveChildrenProp := index . "data-children-prop" | default (cond $useDefault "contentSections" "") -}}
+{{- $effectiveBeforeProp := index . "data-children-prop-before" | default (cond $useDefault "beforeContentSections" "") -}}
+{{- $effectiveAfterProp := index . "data-children-prop-after" | default (cond $useDefault "afterContentSections" "") -}}
+{{- $content := .content | default "" -}}
+{{- $beforeContent := .beforeContent | default "" -}}
+{{- $afterContent := .afterContent | default "" -}}
+{{- $innerClass := printf "card-inner%s%s" (cond $rounded " rounded" "") (cond $border " border" "") -}}
+{{- $innerAttrs := "" -}}
+{{- if and $colorScheme (ne $colorScheme "inherit") -}}
+  {{- $innerAttrs = printf ` data-theme="%s"` $colorScheme -}}
+{{- end -}}
+{{- if eq $bgType "video" -}}
+  {{- $innerAttrs = printf `%s style="--background-position: %s %s"` $innerAttrs $positionHorizontal $positionVertical -}}
+{{- end -}}
+<div class="card{{ with .class }} {{ . }}{{ end }}"{{ with $id }} id="{{ . }}"{{ end }}>
+  {{- if $isPopoverLink }}
+    <button type="button" popovertarget="{{ strings.TrimPrefix "^" $link }}" popovertargetaction="show" class="{{ $innerClass }}"{{ $innerAttrs | safeHTMLAttr }}>
+  {{- else if $link }}
+    <a href="{{ $link }}" class="{{ $innerClass }}"{{ $innerAttrs | safeHTMLAttr }}>
+  {{- else }}
+    <div class="{{ $innerClass }}"{{ $innerAttrs | safeHTMLAttr }}>
+  {{- end }}
+    {{- if eq $bgType "image" }}
+      {{ partial "components/building-blocks/core-elements/image/image.html" (dict
+        "class" "background-image"
+        "source" $imageSource
+        "alt" $imageAlt
+        "priority" $priority
+        "positionVertical" $positionVertical
+        "positionHorizontal" $positionHorizontal
+        "background" true
+      ) }}
+    {{- end }}
+    {{- if eq $bgType "video" }}
+      {{ partial "components/building-blocks/core-elements/video/video.html" (dict
+        "type" "local-source"
+        "source" $videoSource
+        "background" true
+      ) }}
+    {{- end }}
+    {{- if ne $overlay 0.0 }}
+      <div class="background-overlay" aria-hidden="true" style="{{ printf "background-color: rgba(%s, %v)" (cond (lt $overlay 0.0) "0, 0, 0" "255, 255, 255") (math.Abs $overlay) | safeCSS }}"></div>
+    {{- end }}
+    {{- with .backgroundColor }}
+      <div aria-hidden="true" class="background bg-{{ . }}"></div>
+    {{- end }}
+
+    {{- if or (ne $beforeContent "") (and $showBeforeAfter (ne .beforeContentSections nil)) }}
+      <div class="before-content"{{ if ne $effectiveBeforeProp "" }} data-editable="array" data-prop="{{ $effectiveBeforeProp }}"{{ end }}>
+        {{- if ne $beforeContent "" -}}
+          {{ $beforeContent | safeHTML }}
+        {{- else -}}
+          {{ with .beforeContentSections }}{{ partial "utils/render-blocks.html" . }}{{ end }}
+        {{- end -}}
+      </div>
+    {{- end }}
+
+    <div class="card-outer-content">
+      <div class="card-content{{ with .paddingHorizontal }} pad-x-{{ . }}{{ end }}{{ with .paddingVertical }} pad-y-{{ . }}{{ end }}{{ with .maxContentWidth }} max-width-{{ . }}{{ end }}"{{ if ne $effectiveChildrenProp "" }} data-editable="array" data-prop="{{ $effectiveChildrenProp }}"{{ end }}>
+        {{- if ne $content "" -}}
+          {{ $content | safeHTML }}
+        {{- else -}}
+          {{ with .contentSections }}{{ partial "utils/render-blocks.html" . }}{{ end }}
+        {{- end -}}
+      </div>
+    </div>
+
+    {{- if or (ne $afterContent "") (and $showBeforeAfter (ne .afterContentSections nil)) }}
+      <div class="after-content"{{ if ne $effectiveAfterProp "" }} data-editable="array" data-prop="{{ $effectiveAfterProp }}"{{ end }}>
+        {{- if ne $afterContent "" -}}
+          {{ $afterContent | safeHTML }}
+        {{- else -}}
+          {{ with .afterContentSections }}{{ partial "utils/render-blocks.html" . }}{{ end }}
+        {{- end -}}
+      </div>
+    {{- end }}
+  {{- if $isPopoverLink }}
+    </button>
+  {{- else if $link }}
+    </a>
+  {{- else }}
+    </div>
+  {{- end }}
+</div>

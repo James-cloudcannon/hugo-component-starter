@@ -1,0 +1,78 @@
+{{- $paginator := .paginator -}}
+{{- $emptyMessage := .emptyMessage | default "" -}}
+{{- $tagBreadcrumb := .tagBreadcrumb -}}
+{{- $gridMarginTop := .gridMarginTop | default "var(--spacing-2xl)" -}}
+{{- $gridTop := cond (ne $tagBreadcrumb nil) "var(--spacing-lg)" $gridMarginTop -}}
+{{- if gt (len $paginator.Pages) 0 -}}
+  {{- with $tagBreadcrumb }}
+    <nav class="blog-list-breadcrumb" aria-label="Blog tag" style="margin-top: var(--spacing-2xl);">
+      <a href="{{ .allPostsHref }}">{{ .allPostsLabel | default "All posts" }}</a>
+      <span aria-hidden="true"> / </span>
+      <span class="blog-list-breadcrumb-current">{{ .currentLabel }}</span>
+    </nav>
+  {{- end }}
+  {{- $itemsHtml := "" -}}
+  {{- range $post := $paginator.Pages -}}
+    {{- $pubDate := $post.Date.Format "January 2, 2006" -}}
+    {{- $title := $post.Params.title | default $post.Title -}}
+    {{- $cardContent := "" -}}
+    {{- $meta := partial "components/building-blocks/core-elements/simple-text/simple-text.html" (dict
+      "text" (printf "%s • %s" $pubDate ($post.Params.author | default "Anonymous"))
+      "size" "sm"
+      "style" "color: var(--color-text-muted); margin-bottom: var(--spacing-xs);"
+    ) -}}
+    {{- $heading := partial "components/building-blocks/core-elements/heading/heading.html" (dict
+      "text" $title
+      "level" "h2"
+      "size" "md"
+      "style" "margin-bottom: var(--spacing-md); margin-top: var(--spacing-sm);"
+    ) -}}
+    {{- $cardContent = printf "%s%s" $meta $heading -}}
+    {{- with $post.Params.description -}}
+      {{- $description := partial "components/building-blocks/core-elements/simple-text/simple-text.html" (dict
+        "text" .
+        "size" "sm"
+        "style" "color: var(--color-text-muted); margin-top: 0;"
+      ) -}}
+      {{- $cardContent = printf "%s%s" $cardContent $description -}}
+    {{- end -}}
+    {{- $beforeContent := "" -}}
+    {{- with $post.Params.image -}}
+      {{- $beforeContent = partial "components/building-blocks/core-elements/image/image.html" (dict
+        "source" .
+        "alt" $title
+        "aspectRatio" "landscape"
+      ) -}}
+    {{- end -}}
+    {{- $card := partial "components/building-blocks/wrappers/card/card.html" (dict
+      "link" $post.RelPermalink
+      "rounded" true
+      "border" true
+      "paddingVertical" "lg"
+      "paddingHorizontal" "lg"
+      "beforeContent" $beforeContent
+      "content" $cardContent
+    ) -}}
+    {{- $item := partial "components/building-blocks/wrappers/grid/grid-item.html" (dict "content" $card) -}}
+    {{- $itemsHtml = printf "%s%s" $itemsHtml $item -}}
+  {{- end }}
+  {{ partial "components/building-blocks/wrappers/grid/grid.html" (dict
+    "gap" "lg"
+    "layout" "start"
+    "minItemWidth" "320"
+    "maxItemWidth" "400"
+    "style" (printf "margin-top: %s" $gridTop)
+    "content" $itemsHtml
+  ) }}
+  {{ partial "components/building-blocks/core-elements/pagination/pagination.html" (dict
+    "paginator" $paginator
+    "showArrows" true
+    "style" "margin-top: var(--spacing-2xl);"
+  ) }}
+{{- else }}
+  {{ partial "components/building-blocks/core-elements/simple-text/simple-text.html" (dict
+    "text" $emptyMessage
+    "alignmentHorizontal" "center"
+    "style" "margin-top: var(--spacing-2xl);"
+  ) }}
+{{- end -}}

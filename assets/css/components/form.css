@@ -1,0 +1,6 @@
+  @layer components {
+    .form {
+      margin-top: var(--spacing-lg);
+      width: 100%;
+    }
+  }

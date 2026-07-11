@@ -1,0 +1,8 @@
+<button type="button" class="theme-toggle{{ with .class }} {{ . }}{{ end }}" aria-label="Toggle dark mode" data-init="theme-toggle">
+  <span class="theme-toggle-icon theme-toggle-sun">
+    {{- if fileExists "assets/icons/sun.svg" }}{{ readFile "assets/icons/sun.svg" | safeHTML }}{{ end -}}
+  </span>
+  <span class="theme-toggle-icon theme-toggle-moon">
+    {{- if fileExists "assets/icons/moon.svg" }}{{ readFile "assets/icons/moon.svg" | safeHTML }}{{ end -}}
+  </span>
+</button>

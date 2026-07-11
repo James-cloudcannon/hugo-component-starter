@@ -1,0 +1,49 @@
+{{- $type := .type -}}
+{{- $title := .title | default "" -}}
+{{- $videoId := .videoId | default "" -}}
+{{- $posterUrl := "" -}}
+{{- with .thumbnail -}}
+  {{- if ne (trim . " ") "" -}}
+    {{- $posterUrl = partial "utils/video-poster.html" . -}}
+  {{- end -}}
+{{- end -}}
+{{- if eq $type "vimeo" -}}
+  <lite-vimeo class="video{{ with .class }} {{ . }}{{ end }}" videotitle="{{ $title }}" videoid="{{ $videoId }}">
+    <a class="lite-vimeo-fallback" href="https://vimeo.com/{{ $videoId }}">Watch on Vimeo: "{{ $title }}"</a>
+  </lite-vimeo>
+{{- else if eq $type "youtube" -}}
+  <lite-youtube class="video{{ with .class }} {{ . }}{{ end }}" videotitle="{{ $title }}" videoid="{{ $videoId }}">
+    <a class="lite-youtube-fallback" href="https://www.youtube.com/watch?v={{ $videoId }}">Watch on YouTube: "{{ $title }}"</a>
+  </lite-youtube>
+{{- else -}}
+  {{- $source := .source | default "" -}}
+  {{- $sources := slice -}}
+  {{- if ne $source "" -}}
+    {{- $ext := path.Ext $source -}}
+    {{- $base := strings.TrimSuffix $ext $source -}}
+    {{- $mimes := dict ".mp4" "video/mp4" ".webm" "video/webm" ".ogv" "video/ogg" ".ogg" "video/ogg" -}}
+    {{- range $candidate := slice $ext ".mp4" ".webm" ".ogv" ".ogg" -}}
+      {{- $candidatePath := printf "%s%s" $base $candidate -}}
+      {{- $already := false -}}
+      {{- range $sources }}{{ if eq .src $candidatePath }}{{ $already = true }}{{ end }}{{ end -}}
+      {{- if and (not $already) (fileExists (printf "static%s" $candidatePath)) -}}
+        {{- $sources = $sources | append (dict "src" $candidatePath "type" (index $mimes (lower $candidate) | default "video/mp4")) -}}
+      {{- end -}}
+    {{- end -}}
+    {{- if eq (len $sources) 0 -}}
+      {{- $sources = slice (dict "src" $source "type" (index $mimes (lower $ext) | default "video/mp4")) -}}
+    {{- end -}}
+  {{- end -}}
+  {{- if .background -}}
+    <div class="video background{{ with .class }} {{ . }}{{ end }}" aria-hidden="true">
+      <video preload="metadata" autoplay muted loop playsinline{{ with $posterUrl }} poster="{{ . }}"{{ end }}>
+        {{- range $sources }}<source src="{{ .src }}" type="{{ .type }}" />{{ end -}}
+      </video>
+    </div>
+  {{- else -}}
+    <video preload="none" controls{{ with $posterUrl }} poster="{{ . }}"{{ end }} class="video{{ with .class }} {{ . }}{{ end }}">
+      {{- range $sources }}<source src="{{ .src }}" type="{{ .type }}" />{{ end -}}
+      Your browser does not support the HTML5 video element.
+    </video>
+  {{- end -}}
+{{- end -}}

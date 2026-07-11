@@ -1,0 +1,18 @@
+{{- $groups := slice
+  (resources.Match "css/variables/*.css")
+  (resources.Match "css/themes/*.css")
+  (slice (resources.Get "css/_reset.css"))
+  (resources.Match "css/base/*.css")
+  (slice (resources.Get "css/fonts.css"))
+  (resources.Match "css/components/**.css")
+  (slice (resources.Get "css/_utils.css"))
+-}}
+{{- $files := slice -}}
+{{- range $groups -}}
+  {{- range . -}}
+    {{- $files = $files | append . -}}
+  {{- end -}}
+{{- end -}}
+{{- $css := $files | resources.Concat "css/bundle.css" | resources.Minify -}}
+<style>@layer reset, base, components, page-sections, utils, overrides;</style>
+<style>{{ $css.Content | safeCSS }}</style>

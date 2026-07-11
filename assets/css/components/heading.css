@@ -1,0 +1,61 @@
+  @layer components {
+    .heading {
+      margin-top: var(--spacing-lg);
+
+      > .heading-inner {
+        display: block;
+
+        .heading-icon {
+          bottom: 0.1em;
+          display: inline-block;
+          font-size: 0.9em;
+          position: relative;
+          vertical-align: middle;
+        }
+
+        &.size-xs {
+          font-size: var(--font-size-heading-xs);
+        }
+
+        &.size-sm {
+          font-size: var(--font-size-heading-sm);
+        }
+
+        &.size-md {
+          font-size: var(--font-size-heading-md);
+        }
+
+        &.size-lg {
+          font-size: var(--font-size-heading-lg);
+        }
+
+        &.size-xl {
+          font-size: var(--font-size-heading-xl);
+        }
+
+        &.size-2xl {
+          font-size: var(--font-size-heading-2xl);
+        }
+
+        &.size-3xl {
+          font-size: var(--font-size-heading-3xl);
+        }
+
+        &.size-4xl {
+          font-size: var(--font-size-heading-4xl);
+        }
+
+        &.align-start {
+          text-align: start;
+        }
+
+        &.align-center {
+          text-align: center;
+        }
+
+        &.align-end {
+          text-align: end;
+        }
+      }
+    }
+  }

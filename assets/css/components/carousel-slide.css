@@ -1,0 +1,19 @@
+  @layer components {
+    .slide {
+      container-type: inline-size;
+      flex-basis: calc(max(var(--slide-width, 100%), var(--min-slide-width, 0px)));
+      flex-shrink: 0;
+
+      > .slide__content {
+        height: 100%;
+      }
+
+      > .slide__content > *:only-child {
+        height: 100%;
+      }
+
+      > .slide__content > *:first-child {
+        margin-top: 0 !important;
+      }
+    }
+  }

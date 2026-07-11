@@ -1,0 +1,54 @@
+{{- $heading := .heading | default "" -}}
+{{- $subtext := .subtext | default "" -}}
+{{- $buttonSections := .buttonSections | default slice -}}
+{{- $imageSource := .imageSource | default "" -}}
+{{- $imageAlt := .imageAlt | default "" -}}
+{{- $reverse := eq true (.reverse | default false) -}}
+{{- $firstContent := partial "components/building-blocks/core-elements/heading/heading.html" (dict
+  "level" "h2"
+  "size" "xl"
+  "data-prop" "heading"
+  "text" $heading
+) -}}
+{{- $firstContent = print $firstContent (partial "components/building-blocks/core-elements/text/text.html" (dict
+  "data-prop" "subtext"
+  "text" $subtext
+)) -}}
+{{- $firstContent = print $firstContent (partial "components/building-blocks/wrappers/button-group/button-group.html" (dict
+  "class" "buttonSections"
+  "buttonSections" $buttonSections
+  "direction" "row"
+  "alignmentHorizontal" "start"
+  "data-children-prop" "buttonSections"
+)) -}}
+{{- $secondContent := partial "components/building-blocks/core-elements/image/image.html" (dict
+  "source" $imageSource
+  "rounded" true
+  "alt" $imageAlt
+  "aspectRatio" "landscape"
+  "data-prop-src" "imageSource"
+  "data-prop-alt" "imageAlt"
+) -}}
+{{- $content := partial "components/page-sections/shared/split-slot.html" (dict
+  "class" "split"
+  "distributionMode" "fixed-flexible"
+  "fixedWidth" "400"
+  "alignmentVertical" "center"
+  "reverse" $reverse
+  "minSplitWidth" 640
+  "firstContent" $firstContent
+  "secondContent" $secondContent
+) -}}
+{{ partial "components/page-sections/builders/custom-section/custom-section.html" (dict
+  "class" (trim (printf "cta-split %s" (.class | default "")) " ")
+  "label" .sectionLabel
+  "id" .id
+  "maxContentWidth" (.maxContentWidth | default "2xl")
+  "paddingHorizontal" (.paddingHorizontal | default "lg")
+  "paddingVertical" (.paddingVertical | default "4xl")
+  "colorScheme" (.colorScheme | default "inherit")
+  "backgroundColor" .backgroundColor
+  "background" .background
+  "useDefaultEditableBinding" (.useDefaultEditableBinding | default false)
+  "content" $content
+) }}

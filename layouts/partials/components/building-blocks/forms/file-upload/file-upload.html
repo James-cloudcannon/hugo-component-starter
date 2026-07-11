@@ -1,0 +1,21 @@
+{{- $label := .label -}}
+{{- $required := .required | default false -}}
+{{- $multiple := .multiple | default false -}}
+{{- $fieldId := .id | default (printf "file-upload-%d" now.UnixNano) -}}
+{{- $isEditable := or .useDefaultEditableBinding (isset . "data-prop") -}}
+{{- $dataProp := index . "data-prop" | default "label" -}}
+{{- $editableAttrs := "" -}}
+{{- if $isEditable -}}
+  {{- $editableAttrs = printf ` data-editable="text" data-prop="%s"` $dataProp -}}
+{{- end -}}
+<div class="file-upload{{ with .class }} {{ . }}{{ end }}">
+  {{- if $label }}
+    <label for="{{ $fieldId }}" class="label"{{ $editableAttrs | safeHTMLAttr }}>
+      {{ $label }}
+      {{- if $required }}
+      <span class="file-upload-required" aria-label="required">*</span>
+      {{- end }}
+    </label>
+  {{- end }}
+  <input type="file"{{ with .name }} name="{{ . }}"{{ end }} id="{{ $fieldId }}"{{ if $required }} required aria-required="true"{{ end }}{{ with .accept }} accept="{{ . }}"{{ end }}{{ if $multiple }} multiple{{ end }} class="field" />
+</div>

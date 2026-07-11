@@ -1,0 +1,29 @@
+{{- $items := .items | default slice -}}
+{{- if or ._component (gt (len $items) 0) -}}
+  {{- $openFirst := eq true (.openFirst | default false) -}}
+  {{- $singleOpen := eq true (.singleOpen | default false) -}}
+  {{- $uid := substr (md5 (printf "%v" .)) 0 8 -}}
+  {{- $generatedLabel := .label | default (printf "Accordion-%s" $uid) -}}
+  {{- $id := .id | default (trim (replaceRE "[^a-z0-9]+" "-" (lower $generatedLabel)) "-") -}}
+  {{- $accordionName := "" -}}
+  {{- if $singleOpen -}}
+    {{- $accordionName = printf "accordion-%s" $uid -}}
+  {{- end -}}
+  {{- $useDefault := eq true (.useDefaultEditableBinding | default false) -}}
+  {{- $effectiveChildrenProp := index . "data-children-prop" | default (cond $useDefault "items" "") -}}
+  <div class="accordion{{ with .class }} {{ . }}{{ end }}" id="{{ $id }}">
+    <div{{ if ne $effectiveChildrenProp "" }} data-editable="array" data-prop="{{ $effectiveChildrenProp }}"{{ end }}>
+      {{- range $index, $item := $items }}
+        {{- $isFirst := and (eq $index 0) $openFirst -}}
+        {{- $extras := dict
+          "isOpen" $isFirst
+          "accordionName" $accordionName
+          "useDefaultEditableBinding" (ne $effectiveChildrenProp "")
+          "data-editable" "array-item"
+          "data-id" "building-blocks/wrappers/accordion/accordion-item"
+        -}}
+        {{ partial "components/building-blocks/wrappers/accordion/accordion-item.html" (merge $extras $item) }}
+      {{- end }}
+    </div>
+  </div>
+{{- end -}}

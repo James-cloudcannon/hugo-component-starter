@@ -1,0 +1,11 @@
+{{- $childrenProp := "" -}}
+{{- if isset . "data-children-prop" -}}
+  {{- $childrenProp = index . "data-children-prop" -}}
+{{- else if .useDefaultEditableBinding -}}
+  {{- $childrenProp = "formBlocks" -}}
+{{- end -}}
+<form class="form{{ with .class }} {{ . }}{{ end }}"{{ with .action }} action="{{ . }}"{{ end }} method="post" enctype="multipart/form-data">
+  <div{{ if $childrenProp }} data-editable="array" data-prop="{{ $childrenProp }}"{{ end }}>
+    {{ partial "utils/render-blocks.html" (.formBlocks | default slice) }}
+  </div>
+</form>

@@ -1,0 +1,165 @@
+{{- $navData := .navData | default slice -}}
+{{- $currentPath := "" -}}
+{{- with page -}}{{- $currentPath = .RelPermalink -}}{{- end -}}
+{{- $navInstanceId := 0 -}}
+{{- with page -}}
+  {{- $navInstanceId = .Store.Get "sideNavCount" | default 0 -}}
+  {{- .Store.Set "sideNavCount" (add $navInstanceId 1) -}}
+{{- end -}}
+<nav class="side{{ with .class }} {{ . }}{{ end }}" data-init="side">
+  <ul class="side-list">
+    {{- range $i, $item := $navData -}}
+      {{- $itemName := $item.name | default "" -}}
+      {{- $itemPath := $item.path | default "" -}}
+      {{- $hasChildren := gt (len ($item.children | default slice)) 0 -}}
+      {{- $isCurrent := and (ne $itemPath "") (eq $itemPath $currentPath) -}}
+      {{- if $hasChildren -}}
+        {{- $hasCurrent := partial "utils/nav-has-current.html" (dict "item" $item "currentPath" $currentPath) -}}
+        {{- $splitLink := partial "utils/nav-split-link.html" $item -}}
+        {{- $dropdownId := printf "dropdown-toggle-side-%v-%v" $navInstanceId $i -}}
+        {{- $contentId := printf "dropdown-content-side-%v-%v" $navInstanceId $i -}}
+        {{- $parentGroupId := printf "parent-%v-%v" $navInstanceId $i }}
+        <li class="nav-item has-children">
+          <input
+            type="radio"
+            name="side-nav-top-{{ $navInstanceId }}"
+            id="{{ $dropdownId }}"
+            class="nav-item-toggle"
+            aria-expanded="{{ $hasCurrent }}"
+            aria-controls="{{ $contentId }}"
+            autocomplete="off"
+            {{ if $hasCurrent }}checked{{ end }}
+          />
+          {{- if $splitLink }}
+            <div class="nav-item-split">
+              <a href="{{ $itemPath }}" class="nav-item-link"{{ if $isCurrent }} aria-current="page"{{ end }}>
+                <span class="nav-item-label">{{ $itemName }}</span>
+              </a>
+              <label
+                for="{{ $dropdownId }}"
+                class="nav-item-trigger nav-item-toggle-btn"
+                aria-controls="{{ $contentId }}"
+                tabindex="0"
+                aria-label="Toggle {{ $itemName }} submenu"
+              >
+                <span class="nav-item-icon">
+                  {{- partial "components/building-blocks/core-elements/icon/icon.html" (dict "name" "chevron-right" "size" "none") -}}
+                </span>
+              </label>
+            </div>
+          {{- else }}
+            <label
+              for="{{ $dropdownId }}"
+              class="nav-item-trigger"
+              aria-controls="{{ $contentId }}"
+              tabindex="0"
+              {{ if $isCurrent }}aria-current="page"{{ end }}
+            >
+              <span class="nav-item-label">{{ $itemName }}</span>
+              <span class="nav-item-icon">
+                {{- partial "components/building-blocks/core-elements/icon/icon.html" (dict "name" "chevron-right" "size" "none") -}}
+              </span>
+            </label>
+          {{- end }}
+          <div
+            id="{{ $contentId }}"
+            class="nav-item-content{{ if $hasCurrent }} nav-item-content-initial{{ end }}"
+            role="region"
+            aria-label="{{ $itemName }} submenu"
+            aria-hidden="{{ not $hasCurrent }}"
+          >
+            <ul class="nav-list">
+              {{- range $j, $child := $item.children -}}
+                {{- $childName := $child.name | default "" -}}
+                {{- $childPath := $child.path | default "" -}}
+                {{- $childHasChildren := gt (len ($child.children | default slice)) 0 -}}
+                {{- $childIsCurrent := and (ne $childPath "") (eq $childPath $currentPath) -}}
+                {{- if $childHasChildren -}}
+                  {{- $childHasCurrent := partial "utils/nav-has-current.html" (dict "item" $child "currentPath" $currentPath) -}}
+                  {{- $childSplitLink := partial "utils/nav-split-link.html" $child -}}
+                  {{- $childDropdownId := printf "dropdown-toggle-side-%v-%v-%v" $navInstanceId $i $j -}}
+                  {{- $childContentId := printf "dropdown-content-side-%v-%v-%v" $navInstanceId $i $j }}
+                  <li class="nav-item has-children">
+                    <input
+                      type="radio"
+                      name="side-nav-{{ $parentGroupId }}"
+                      id="{{ $childDropdownId }}"
+                      class="nav-item-toggle"
+                      aria-expanded="{{ $childHasCurrent }}"
+                      aria-controls="{{ $childContentId }}"
+                      autocomplete="off"
+                      {{ if $childHasCurrent }}checked{{ end }}
+                    />
+                    {{- if $childSplitLink }}
+                      <div class="nav-item-split">
+                        <a href="{{ $childPath }}" class="nav-item-link"{{ if $childIsCurrent }} aria-current="page"{{ end }}>
+                          <span class="nav-item-label">{{ $childName }}</span>
+                        </a>
+                        <label
+                          for="{{ $childDropdownId }}"
+                          class="nav-item-trigger nav-item-toggle-btn"
+                          aria-controls="{{ $childContentId }}"
+                          tabindex="0"
+                          aria-label="Toggle {{ $childName }} submenu"
+                        >
+                          <span class="nav-item-icon">
+                            {{- partial "components/building-blocks/core-elements/icon/icon.html" (dict "name" "chevron-right" "size" "none") -}}
+                          </span>
+                        </label>
+                      </div>
+                    {{- else }}
+                      <label
+                        for="{{ $childDropdownId }}"
+                        class="nav-item-trigger"
+                        aria-controls="{{ $childContentId }}"
+                        tabindex="0"
+                        {{ if $childIsCurrent }}aria-current="page"{{ end }}
+                      >
+                        <span class="nav-item-label">{{ $childName }}</span>
+                        <span class="nav-item-icon">
+                          {{- partial "components/building-blocks/core-elements/icon/icon.html" (dict "name" "chevron-right" "size" "none") -}}
+                        </span>
+                      </label>
+                    {{- end }}
+                    <div
+                      id="{{ $childContentId }}"
+                      class="nav-item-content{{ if $childHasCurrent }} nav-item-content-initial{{ end }}"
+                      role="region"
+                      aria-label="{{ $childName }} submenu"
+                      aria-hidden="{{ not $childHasCurrent }}"
+                    >
+                      <ul class="nav-list">
+                        {{- range $grandChild := $child.children -}}
+                          {{- $grandChildName := $grandChild.name | default "" -}}
+                          {{- $grandChildPath := $grandChild.path | default "" -}}
+                          {{- $grandChildIsCurrent := and (ne $grandChildPath "") (eq $grandChildPath $currentPath) }}
+                          <li class="nav-item">
+                            <a href="{{ $grandChildPath }}"{{ if $grandChildIsCurrent }} aria-current="page"{{ end }}>
+                              <span class="nav-item-label">{{ $grandChildName }}</span>
+                            </a>
+                          </li>
+                        {{- end }}
+                      </ul>
+                    </div>
+                  </li>
+                {{- else }}
+                  <li class="nav-item">
+                    <a href="{{ $childPath | default "#" }}"{{ if $childIsCurrent }} aria-current="page"{{ end }}>
+                      <span class="nav-item-label">{{ $childName }}</span>
+                    </a>
+                  </li>
+                {{- end -}}
+              {{- end }}
+            </ul>
+          </div>
+        </li>
+      {{- else }}
+        <li class="nav-item">
+          <a href="{{ $itemPath | default "#" }}"{{ if $isCurrent }} aria-current="page"{{ end }}>
+            <span class="nav-item-label">{{ $itemName }}</span>
+          </a>
+        </li>
+      {{- end -}}
+    {{- end }}
+  </ul>
+</nav>

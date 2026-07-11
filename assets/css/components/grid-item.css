@@ -1,0 +1,16 @@
+  @layer components {
+    .grid-item {
+      container-type: inline-size;
+      > .grid-item-content {
+        height: 100%;
+      }
+
+      > .grid-item-content > *:only-child {
+        height: 100%;
+      }
+
+      > .grid-item-content > *:first-child {
+        margin-top: 0 !important;
+      }
+    }
+  }

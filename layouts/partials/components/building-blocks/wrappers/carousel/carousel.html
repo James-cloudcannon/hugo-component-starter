@@ -1,0 +1,88 @@
+{{- $slides := .slides | default slice -}}
+{{- $autoPlay := not (not .autoPlay) -}}
+{{- $autoScroll := not (not .autoScroll) -}}
+{{- $showIndicators := true -}}
+{{- if isset . "showIndicators" -}}{{- $showIndicators = not (not .showIndicators) -}}{{- end -}}
+{{- $indicatorStyle := .indicatorStyle | default "dots" -}}
+{{- $showArrows := true -}}
+{{- if isset . "showArrows" -}}{{- $showArrows = not (not .showArrows) -}}{{- end -}}
+{{- $loop := true -}}
+{{- if isset . "loop" -}}{{- $loop = not (not .loop) -}}{{- end -}}
+{{- $alignmentHorizontal := .alignmentHorizontal | default "center" -}}
+{{- $slidesToScroll := .slidesToScroll | default "auto" -}}
+{{- $slideWidthPercent := 100 -}}
+{{- if isset . "slideWidthPercent" -}}{{- $slideWidthPercent = .slideWidthPercent -}}{{- end -}}
+{{- $minSlideWidth := 0 -}}
+{{- if isset . "minSlideWidth" -}}{{- $minSlideWidth = .minSlideWidth -}}{{- end -}}
+{{- $gap := .gap | default "none" -}}
+{{- $style := .style | default "" -}}
+{{- $label := .label | default "" -}}
+{{- $content := .content | default "" -}}
+{{- if or ._component (gt (len $slides) 0) (ne $content "") -}}
+  {{- $effectiveShowIndicators := cond $autoScroll false $showIndicators -}}
+  {{- $effectiveShowArrows := cond $autoScroll false $showArrows -}}
+  {{- $childrenProp := "" -}}
+  {{- with index . "data-children-prop" -}}{{- $childrenProp = . -}}{{- end -}}
+  {{- if and (eq $childrenProp "") .useDefaultEditableBinding -}}{{- $childrenProp = "slides" -}}{{- end -}}
+  {{- $id := .id | default "" -}}
+  {{- if and (eq $id "") (ne $label "") -}}
+    {{- $id = strings.Trim (replaceRE "[^a-z0-9]+" "-" (lower $label)) "-" -}}
+  {{- end -}}
+  {{- $slideGap := cond (eq (printf "%v" $gap) "none") "0px" (printf "var(--spacing-%v)" $gap) -}}
+  {{- $carouselStyles := printf "--slide-width: %v%%; --min-slide-width: %vpx; --slide-gap: %s;" $slideWidthPercent $minSlideWidth $slideGap -}}
+  {{- if ne $style "" -}}{{- $carouselStyles = printf "%s %s" $carouselStyles $style -}}{{- end -}}
+  <section class="carousel" role="region" aria-label="{{ cond (ne $label "") $label "Carousel" }}"{{ with $id }} id="{{ . }}"{{ end }} data-init="carousel">
+    <div class="carousel-inner" {{ printf "style=%q" $carouselStyles | safeHTMLAttr }} data-show-indicators="{{ $effectiveShowIndicators }}" data-show-arrows="{{ $effectiveShowArrows }}" data-loop="{{ $loop }}" data-align="{{ $alignmentHorizontal }}" data-slides-to-scroll="{{ $slidesToScroll }}"{{ if $autoPlay }} data-autoplay="3"{{ end }}{{ if $autoScroll }} data-autoscroll="1"{{ end }}>
+      <div class="viewport">
+        <div class="track"{{ if ne $childrenProp "" }} data-editable="array" data-prop="{{ $childrenProp }}"{{ end }}>
+          {{- if ne $content "" -}}
+            {{ $content | safeHTML }}
+          {{- else -}}
+            {{- $slideCount := len $slides -}}
+            {{- range $index, $slide := $slides }}
+              {{ partial "components/building-blocks/wrappers/carousel/carousel-slide.html" (merge $slide (dict
+                "useDefaultEditableBinding" (ne $childrenProp "")
+                "data-editable" "array-item"
+                "data-id" "building-blocks/wrappers/carousel/carousel-slide"
+                "aria-label" (printf "Slide %d of %d" (add $index 1) $slideCount)
+              )) }}
+            {{- end }}
+          {{- end -}}
+        </div>
+      </div>
+      {{- if or $effectiveShowArrows $effectiveShowIndicators }}
+        <div class="controls-wrapper">
+          {{- if $effectiveShowArrows }}
+            {{ partial "components/building-blocks/core-elements/button/button.html" (dict
+              "iconName" "chevron-left"
+              "size" "none"
+              "variant" "tertiary"
+              "hideText" true
+              "aria-label" "Previous slide"
+              "class" "prev"
+              "element" "button"
+            ) }}
+          {{- end }}
+          {{- if $effectiveShowIndicators }}
+            {{- if eq $indicatorStyle "fraction" }}
+              <div class="carousel-fraction" aria-live="polite" aria-atomic="true"></div>
+            {{- else }}
+              <div class="indicators"></div>
+            {{- end }}
+          {{- end }}
+          {{- if $effectiveShowArrows }}
+            {{ partial "components/building-blocks/core-elements/button/button.html" (dict
+              "iconName" "chevron-right"
+              "size" "none"
+              "variant" "tertiary"
+              "hideText" true
+              "aria-label" "Next slide"
+              "class" "next"
+              "element" "button"
+            ) }}
+          {{- end }}
+        </div>
+      {{- end }}
+    </div>
+  </section>
+{{- end -}}

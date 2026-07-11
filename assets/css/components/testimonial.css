@@ -1,0 +1,75 @@
+  @layer components {
+    .testimonial {
+      border-inline-start: 0;
+      margin: 0;
+      margin-top: var(--spacing-lg);
+      padding-inline-start: 0;
+
+      > .testimonial-inner {
+        background: var(--color-bg);
+        border: 1px solid var(--color-border);
+        border-radius: var(--radius-md);
+        display: flex;
+        flex-direction: column;
+        gap: var(--spacing-em-sm);
+        padding: var(--spacing-lg);
+
+        &.alignment-center {
+          align-items: center;
+          justify-content: center;
+          text-align: center;
+        }
+
+        > .quote {
+          margin: 0;
+
+          * {
+            font-size: var(--font-size-2xl);
+          }
+
+          *:first-child {
+            margin-top: 0;
+          }
+
+          *:last-child {
+            margin-bottom: 0;
+          }
+
+          *:first-child::before {
+            content: "\201C";
+          }
+
+          *:last-child::after {
+            content: "\201D";
+          }
+        }
+
+        > .author {
+          align-items: center;
+          display: flex;
+          gap: var(--spacing-md);
+          margin-top: var(--spacing-md);
+
+          > .author-content {
+            font-style: normal;
+            text-align: start;
+          }
+
+          > .author-image {
+            aspect-ratio: var(--ratio-square);
+            height: 80px;
+            width: 80px;
+
+            picture {
+              border-radius: var(--radius-full);
+              overflow: hidden;
+            }
+
+            img {
+              height: 100%;
+            }
+          }
+        }
+      }
+    }
+  }

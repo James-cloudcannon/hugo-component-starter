@@ -1,0 +1,37 @@
+{{- $label := .label -}}
+{{- $options := .options | default slice -}}
+{{- $required := .required | default false -}}
+{{- $value := .value -}}
+{{- $iconColor := .iconColor | default "default" -}}
+{{- $fieldId := .id | default (printf "select-%d" now.UnixNano) -}}
+{{- $hasLeadingIcon := ne (trim (.iconName | default "") " ") "" -}}
+{{- $isEditable := or .useDefaultEditableBinding (isset . "data-prop") -}}
+{{- $dataProp := index . "data-prop" | default "label" -}}
+{{- $editableAttrs := "" -}}
+{{- if $isEditable -}}
+  {{- $editableAttrs = printf ` data-editable="text" data-prop="%s"` $dataProp -}}
+{{- end -}}
+<div class="select{{ with .class }} {{ . }}{{ end }}">
+  {{- if $label }}
+    <label for="{{ $fieldId }}" class="label"{{ $editableAttrs | safeHTMLAttr }}>
+      {{ $label }}
+      {{- if $required }}
+      <span class="select-required" aria-label="required">*</span>
+      {{- end }}
+    </label>
+  {{- end }}
+  <div class="field-shell{{ if $hasLeadingIcon }} has-leading-icon{{ end }}">
+    {{- if $hasLeadingIcon }}
+      {{ partial "components/building-blocks/core-elements/icon/icon.html" (dict "name" .iconName "color" $iconColor "size" "none" "class" "select-icon select-leading-icon") }}
+    {{- end }}
+    <select{{ with .name }} name="{{ . }}"{{ end }} id="{{ $fieldId }}"{{ if $required }} required aria-required="true"{{ end }} class="field">
+      {{- with .placeholder }}
+        <option value="" disabled>{{ . }}</option>
+      {{- end }}
+      {{- range $option := $options }}
+        {{ partial "components/building-blocks/forms/select/select-option.html" (dict "value" $option.value "label" $option.label "selected" (eq $option.value $value)) }}
+      {{- end }}
+    </select>
+    {{ partial "components/building-blocks/core-elements/icon/icon.html" (dict "name" "chevron-down" "size" "none" "class" "select-icon select-chevron") }}
+  </div>
+</div>

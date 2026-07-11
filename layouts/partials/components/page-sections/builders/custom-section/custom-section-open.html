@@ -1,0 +1,62 @@
+{{- $background := .background | default dict -}}
+{{- $bgType := $background.type | default "image" -}}
+{{- $positionVertical := $background.positionVertical | default "top" -}}
+{{- $positionHorizontal := $background.positionHorizontal | default "center" -}}
+{{- $priority := eq true ($background.priority | default false) -}}
+{{- $imageSource := $background.imageSource | default "" -}}
+{{- $imageAlt := $background.imageAlt | default "" -}}
+{{- $videoSource := $background.videoSource | default "" -}}
+{{- $overlay := float ($background.overlay | default 0) -}}
+{{- $paddingVertical := .paddingVertical | default "4xl" -}}
+{{- $colorScheme := .colorScheme | default "inherit" -}}
+{{- $lockColorScheme := eq true (.lockColorScheme | default false) -}}
+{{- $rounded := eq true (.rounded | default false) -}}
+{{- $id := .id | default "" -}}
+{{- if and (eq $id "") .label -}}
+  {{- $id = trim (replaceRE "[^a-z0-9]+" "-" (lower .label)) "-" -}}
+{{- end -}}
+{{- $hasContentSections := ne .contentSections nil -}}
+{{- $useDefault := eq true (.useDefaultEditableBinding | default false) -}}
+{{- $effectiveChildrenProp := index . "data-children-prop" | default (cond $useDefault "contentSections" "") -}}
+{{- $outerAttrs := "" -}}
+{{- if and $colorScheme (ne $colorScheme "inherit") -}}
+  {{- $outerAttrs = printf ` data-theme="%s"` $colorScheme -}}
+{{- end -}}
+{{- if $lockColorScheme -}}
+  {{- $outerAttrs = printf `%s data-theme-lock="true"` $outerAttrs -}}
+{{- end -}}
+{{- if eq $bgType "video" -}}
+  {{- $outerAttrs = printf `%s style="--background-position: %s %s"` $outerAttrs $positionHorizontal $positionVertical -}}
+{{- end -}}
+{{- $sectionAttrs := "" -}}
+{{- range $key, $value := (.attrs | default dict) -}}
+  {{- $sectionAttrs = printf `%s %s=%q` $sectionAttrs $key $value -}}
+{{- end -}}
+<section class="custom-section{{ with .class }} {{ . }}{{ end }}"{{ with $id }} id="{{ . }}"{{ end }}{{ $sectionAttrs | safeHTMLAttr }}>
+  <div class="outer-content{{ if $rounded }} rounded{{ end }}"{{ $outerAttrs | safeHTMLAttr }}>
+    {{- if eq $bgType "image" }}
+      {{ partial "components/building-blocks/core-elements/image/image.html" (dict
+        "class" "background-image"
+        "source" $imageSource
+        "alt" $imageAlt
+        "priority" $priority
+        "positionVertical" $positionVertical
+        "positionHorizontal" $positionHorizontal
+        "background" true
+      ) }}
+    {{- end }}
+    {{- if eq $bgType "video" }}
+      {{ partial "components/building-blocks/core-elements/video/video.html" (dict
+        "type" "local-source"
+        "source" $videoSource
+        "background" true
+      ) }}
+    {{- end }}
+    {{- if ne $overlay 0.0 }}
+      <div class="background-overlay" aria-hidden="true" style="{{ printf "background-color: rgba(%s, %v)" (cond (lt $overlay 0.0) "0, 0, 0" "255, 255, 255") (math.Abs $overlay) | safeCSS }}"></div>
+    {{- end }}
+    {{- with .backgroundColor }}
+      <div class="background bg-{{ . }}"></div>
+    {{- end }}
+
+    <div class="content{{ with .paddingHorizontal }} pad-x-{{ . }}{{ end }}{{ with $paddingVertical }} pad-y-{{ . }}{{ end }}{{ with .maxContentWidth }} max-width-{{ . }}{{ end }}"{{ if and (ne $effectiveChildrenProp "") $hasContentSections }} data-editable="array" data-prop="{{ $effectiveChildrenProp }}"{{ end }}>

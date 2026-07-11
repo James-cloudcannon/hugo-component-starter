@@ -1,0 +1,10 @@
+  @layer page-sections {
+    .feature-title {
+      margin-bottom: var(--spacing-sm);
+      margin-top: var(--spacing-sm);
+    }
+
+    .feature-description {
+      margin-top: 0;
+    }
+  }

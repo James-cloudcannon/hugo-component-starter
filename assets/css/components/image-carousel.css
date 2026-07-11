@@ -1,0 +1,127 @@
+  @layer components {
+    .image-carousel {
+      align-items: center;
+      display: flex;
+      gap: var(--spacing-xs);
+      margin-top: var(--spacing-lg);
+      width: 100%;
+
+      > .arrow {
+        flex-shrink: 0;
+
+        .button-inner {
+          border-radius: var(--radius-xs);
+
+          svg {
+            height: 28px;
+            width: 28px;
+          }
+        }
+      }
+
+      > .carousel-content {
+        flex: 1;
+        min-width: 0;
+
+        > .main-viewport {
+          overflow: hidden;
+          width: 100%;
+
+          > .main-track {
+            display: flex;
+            flex-wrap: nowrap;
+
+            > .main-slide {
+              flex: 0 0 100%;
+              min-width: 0;
+
+              .image {
+                margin-top: 0;
+              }
+            }
+          }
+        }
+
+        > .thumbs-strip {
+          display: flex;
+          gap: var(--spacing-xs);
+          margin-inline: auto;
+          margin-top: var(--spacing-sm);
+          max-width: 100%;
+          overflow-x: auto;
+          scrollbar-width: none;
+          width: fit-content;
+
+          &.thumbs-ratio-square {
+            --thumb-ratio: var(--ratio-square);
+          }
+          &.thumbs-ratio-landscape {
+            --thumb-ratio: var(--ratio-landscape);
+          }
+          &.thumbs-ratio-portrait {
+            --thumb-ratio: var(--ratio-portrait);
+          }
+          &.thumbs-ratio-widescreen {
+            --thumb-ratio: var(--ratio-widescreen);
+          }
+          &.thumbs-ratio-horizontal-strip {
+            --thumb-ratio: var(--ratio-horizontal-strip);
+          }
+
+          &::-webkit-scrollbar {
+            display: none;
+          }
+
+          > .thumb {
+            appearance: none;
+            aspect-ratio: var(--thumb-ratio, var(--ratio-landscape));
+            background: none;
+            border: 2px solid transparent;
+            border-radius: var(--radius-xs);
+            box-sizing: content-box;
+            cursor: pointer;
+            flex: 0 0 auto;
+            height: 64px;
+            overflow: hidden;
+            padding: 0;
+            transition:
+              border-color var(--animation-fast) ease,
+              opacity var(--animation-fast) ease;
+
+            &[data-selected="true"] {
+              border-color: var(--color-brand);
+            }
+
+            &:not([data-selected="true"]) {
+              opacity: 0.6;
+            }
+
+            &:hover {
+              opacity: 1;
+            }
+
+            .image {
+              margin-top: 0;
+            }
+
+            .image,
+            .image-inner,
+            picture,
+            img {
+              display: block;
+              height: 100%;
+              width: 100%;
+            }
+
+            .image-inner {
+              aspect-ratio: unset;
+            }
+
+            img {
+              object-fit: cover;
+            }
+          }
+        }
+      }
+    }
+  }

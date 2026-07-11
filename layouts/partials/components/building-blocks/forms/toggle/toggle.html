@@ -1,0 +1,27 @@
+{{- $label := .label -}}
+{{- $checked := .checked | default false -}}
+{{- $required := .required | default false -}}
+{{- $value := .value | default "on" -}}
+{{- $fieldId := .id | default (printf "toggle-%d" now.UnixNano) -}}
+{{- $isEditable := or .useDefaultEditableBinding (isset . "data-prop") -}}
+{{- $dataProp := index . "data-prop" | default "label" -}}
+{{- $editableAttrs := "" -}}
+{{- if $isEditable -}}
+  {{- $editableAttrs = printf ` data-editable="text" data-prop="%s"` $dataProp -}}
+{{- end -}}
+<div class="toggle{{ with .class }} {{ . }}{{ end }}">
+  <label class="toggle-container" for="{{ $fieldId }}">
+    <span class="toggle-switch">
+      <input type="checkbox"{{ with .name }} name="{{ . }}"{{ end }} id="{{ $fieldId }}"{{ if $checked }} checked{{ end }}{{ if $required }} required aria-required="true"{{ end }} value="{{ $value }}" class="toggle-input" />
+      <span class="toggle-track"></span>
+    </span>
+    {{- if $label }}
+    <span class="toggle-label"{{ $editableAttrs | safeHTMLAttr }}>
+      {{ $label }}
+      {{- if $required }}
+      <span class="toggle-required" aria-label="required">*</span>
+      {{- end }}
+    </span>
+    {{- end }}
+  </label>
+</div>

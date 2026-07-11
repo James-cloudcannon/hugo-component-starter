@@ -1,0 +1,28 @@
+{{- $text := .text | default "" -}}
+{{- $authorName := .authorName | default "" -}}
+{{- $authorDescription := .authorDescription | default "" -}}
+{{- $authorImage := .authorImage | default "" -}}
+{{- $content := partial "components/building-blocks/core-elements/testimonial/testimonial.html" (dict
+  "text" $text
+  "authorName" $authorName
+  "authorDescription" $authorDescription
+  "authorImage" $authorImage
+  "alignmentHorizontal" "center"
+  "data-prop" "text"
+  "data-prop-author-name" "authorName"
+  "data-prop-author-description" "authorDescription"
+) -}}
+{{ partial "components/page-sections/builders/custom-section/custom-section.html" (dict
+  "class" (trim (printf "testimonial-section %s" (.class | default "")) " ")
+  "label" .sectionLabel
+  "id" .id
+  "maxContentWidth" (.maxContentWidth | default "xl")
+  "paddingHorizontal" (.paddingHorizontal | default "lg")
+  "paddingVertical" (.paddingVertical | default "sm")
+  "colorScheme" (.colorScheme | default "inherit")
+  "lockColorScheme" .lockColorScheme
+  "backgroundColor" .backgroundColor
+  "background" .background
+  "useDefaultEditableBinding" (.useDefaultEditableBinding | default false)
+  "content" (print $content)
+) }}

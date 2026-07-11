@@ -1,0 +1,32 @@
+  @layer components {
+    .grid {
+      margin-top: var(--spacing-lg);
+      width: 100%;
+
+      > .grid-inner {
+        &.layout-start {
+          align-items: stretch;
+          display: grid;
+          gap: var(--grid-spacing, var(--spacing-md));
+          grid-template-columns: repeat(auto-fill, minmax(min(var(--min-item-width), 100%), 1fr));
+          justify-content: start;
+          width: 100%;
+        }
+
+        &.layout-center {
+          align-items: stretch;
+          display: flex;
+          flex-wrap: wrap;
+          gap: var(--grid-spacing, var(--spacing-md));
+          justify-content: center;
+          width: 100%;
+
+          > .grid-item {
+            flex: 1 1 var(--min-item-width, 200px);
+            max-width: var(--max-item-width, 320px);
+            min-width: min(var(--min-item-width, 200px), 100%);
+          }
+        }
+      }
+    }
+  }

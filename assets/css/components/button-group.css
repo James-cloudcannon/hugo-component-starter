@@ -1,0 +1,41 @@
+  @layer components {
+    .button-group {
+      container-type: inline-size;
+      margin-top: var(--spacing-lg);
+      position: relative;
+      width: 100%;
+
+      > .button-group__items {
+        align-items: center;
+        display: flex;
+        flex-wrap: wrap;
+        gap: var(--spacing-sm);
+        justify-content: flex-start;
+        width: 100%;
+
+        &.column {
+          flex-direction: column;
+
+          &.align-start {
+            align-items: flex-start;
+          }
+
+          &.align-end {
+            align-items: flex-end;
+          }
+        }
+
+        &.row {
+          flex-direction: row;
+
+          &.align-center {
+            justify-content: center;
+          }
+
+          &.align-end {
+            justify-content: flex-end;
+          }
+        }
+      }
+    }
+  }

@@ -1,0 +1,58 @@
+  @layer components {
+    .counter {
+      margin-top: var(--spacing-lg);
+
+      > .counter-inner {
+        align-items: flex-start;
+        display: flex;
+        font-size: var(--font-size-heading-2xl);
+        font-variant-numeric: tabular-nums;
+        font-weight: var(--font-weight-bold);
+
+        &.alignment-end {
+          justify-content: flex-end;
+        }
+
+        &.alignment-center {
+          justify-content: center;
+        }
+
+        &.size-xs {
+          font-size: var(--font-size-heading-xs);
+        }
+
+        &.size-sm {
+          font-size: var(--font-size-heading-sm);
+        }
+
+        &.size-md {
+          font-size: var(--font-size-heading-md);
+        }
+
+        &.size-lg {
+          font-size: var(--font-size-heading-lg);
+        }
+
+        &.size-xl {
+          font-size: var(--font-size-heading-xl);
+        }
+
+        &.size-2xl {
+          font-size: var(--font-size-heading-2xl);
+        }
+
+        &.size-3xl {
+          font-size: var(--font-size-heading-3xl);
+        }
+
+        &.size-4xl {
+          font-size: var(--font-size-heading-4xl);
+        }
+
+        .prefix,
+        .suffix {
+          white-space: pre-wrap;
+        }
+      }
+    }
+  }

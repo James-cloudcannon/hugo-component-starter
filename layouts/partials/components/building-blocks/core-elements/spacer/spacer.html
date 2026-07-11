@@ -1,0 +1,4 @@
+{{- $size := .size | default "md" -}}
+<div class="spacer{{ with .class }} {{ . }}{{ end }}" aria-hidden="true">
+  <div class="spacer-inner size-{{ $size }}"></div>
+</div>

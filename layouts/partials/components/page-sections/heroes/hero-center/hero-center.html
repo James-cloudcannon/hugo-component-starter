@@ -1,0 +1,42 @@
+{{- $eyebrow := .eyebrow | default "" -}}
+{{- $heading := .heading | default "" -}}
+{{- $subtext := .subtext | default "" -}}
+{{- $buttonSections := .buttonSections | default slice -}}
+{{- $content := partial "components/building-blocks/core-elements/simple-text/simple-text.html" (dict
+  "alignmentHorizontal" "center"
+  "class" "eyebrow"
+  "data-prop" "eyebrow"
+  "text" $eyebrow
+) -}}
+{{- $content = print $content (partial "components/building-blocks/core-elements/heading/heading.html" (dict
+  "level" "h1"
+  "size" "2xl"
+  "alignmentHorizontal" "center"
+  "data-prop" "heading"
+  "text" $heading
+)) -}}
+{{- $content = print $content (partial "components/building-blocks/core-elements/text/text.html" (dict
+  "alignmentHorizontal" "center"
+  "class" "subtext"
+  "data-prop" "subtext"
+  "text" $subtext
+)) -}}
+{{- $content = print $content (partial "components/building-blocks/wrappers/button-group/button-group.html" (dict
+  "class" "buttonSections"
+  "buttonSections" $buttonSections
+  "alignmentHorizontal" "center"
+  "data-children-prop" "buttonSections"
+)) -}}
+{{ partial "components/page-sections/builders/custom-section/custom-section.html" (dict
+  "class" (trim (printf "hero-center %s" (.class | default "")) " ")
+  "label" .sectionLabel
+  "id" .id
+  "maxContentWidth" (.maxContentWidth | default "2xl")
+  "paddingHorizontal" (.paddingHorizontal | default "lg")
+  "paddingVertical" (.paddingVertical | default "4xl")
+  "colorScheme" (.colorScheme | default "inherit")
+  "backgroundColor" .backgroundColor
+  "background" .background
+  "useDefaultEditableBinding" (.useDefaultEditableBinding | default false)
+  "content" $content
+) }}

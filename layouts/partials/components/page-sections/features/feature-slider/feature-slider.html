@@ -1,0 +1,35 @@
+{{- $slides := .slides | default slice -}}
+{{- $slideCount := len $slides -}}
+{{- $slideItems := slice -}}
+{{- range $index, $slide := $slides -}}
+  {{- $extras := dict
+    "aria-label" (printf "Slide %d of %d" (add $index 1) $slideCount)
+    "data-editable" "array-item"
+    "data-id" "page-sections/features/feature-slider/feature-slider-item"
+  -}}
+  {{- $slideItems = $slideItems | append (partial "components/page-sections/features/feature-slider/feature-slider-item.html" (merge $extras $slide)) -}}
+{{- end -}}
+{{- $content := partial "components/building-blocks/wrappers/carousel/carousel.html" (dict
+  "_component" (._component | default "")
+  "label" "Feature slider"
+  "slideWidthPercent" 100
+  "minSlideWidth" 0
+  "autoPlay" false
+  "autoScroll" false
+  "data-children-prop" "slides"
+  "content" (print (delimit $slideItems ""))
+) -}}
+{{ partial "components/page-sections/builders/custom-section/custom-section.html" (dict
+  "class" (trim (printf "feature-slider %s" (.class | default "")) " ")
+  "label" .sectionLabel
+  "id" .id
+  "maxContentWidth" (.maxContentWidth | default "xl")
+  "paddingHorizontal" (.paddingHorizontal | default "lg")
+  "paddingVertical" (.paddingVertical | default "4xl")
+  "colorScheme" (.colorScheme | default "inherit")
+  "lockColorScheme" .lockColorScheme
+  "backgroundColor" .backgroundColor
+  "background" .background
+  "useDefaultEditableBinding" (.useDefaultEditableBinding | default false)
+  "content" (print $content)
+) }}

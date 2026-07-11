@@ -1,0 +1,58 @@
+{{- $text := .text | default "" -}}
+{{- $iconName := .iconName | default "" -}}
+{{- $iconColor := .iconColor | default "default" -}}
+{{- $iconPosition := .iconPosition | default "before" -}}
+{{- $hideText := .hideText | default false -}}
+{{- $variant := .variant | default "primary" -}}
+{{- $size := .size | default "md" -}}
+{{- $link := .link | default "" -}}
+{{- $hasText := ne (trim $text " ") "" -}}
+{{- $hasIcon := ne (trim $iconName " ") "" -}}
+{{- if or ._component $hasText $hasIcon -}}
+  {{- $isEditable := or .useDefaultEditableBinding (isset . "data-prop") -}}
+  {{- $dataProp := index . "data-prop" | default "text" -}}
+  {{- $isPopoverLink := hasPrefix $link "^" -}}
+  {{- $tag := .element | default (cond (or $isPopoverLink (not $link)) "button" "a") -}}
+  {{- $tagProps := dict -}}
+  {{- if $isPopoverLink -}}
+    {{- $tagProps = dict "type" "button" "popovertarget" (strings.TrimPrefix "^" $link) "popovertargetaction" "show" -}}
+  {{- else if and (eq $tag "a") $link -}}
+    {{- $tagProps = dict "href" $link -}}
+  {{- else if eq $tag "button" -}}
+    {{- $tagProps = dict "type" "button" -}}
+  {{- end -}}
+  {{- if $hideText -}}
+    {{- $tagProps = merge $tagProps (dict "aria-label" (index . "aria-label" | default $text)) -}}
+  {{- end -}}
+  {{- $tagKeys := slice "id" "tabindex" "tabIndex" "popovertarget" "popovertargetaction" -}}
+  {{- if and (eq $tag "a") $link -}}
+    {{- $tagKeys = $tagKeys | append "target" "rel" "download" "hreflang" "referrerpolicy" "ping" -}}
+  {{- end -}}
+  {{- if eq $tag "button" -}}
+    {{- $tagKeys = $tagKeys | append "type" "disabled" "name" "value" "form" "formaction" "formenctype" "formmethod" "formnovalidate" "formtarget" "autofocus" -}}
+  {{- end -}}
+  {{- range $key := $tagKeys -}}
+    {{- if isset $ $key -}}
+      {{- $tagProps = merge $tagProps (dict $key (index $ $key)) -}}
+    {{- end -}}
+  {{- end -}}
+  {{- $tagAttrs := "" -}}
+  {{- range $key, $value := $tagProps -}}
+    {{- if eq (printf "%T" $value) "bool" -}}
+      {{- if $value }}{{ $tagAttrs = printf "%s %s" $tagAttrs $key }}{{ end -}}
+    {{- else -}}
+      {{- $tagAttrs = printf `%s %s="%s"` $tagAttrs $key (printf "%v" $value | htmlEscape) -}}
+    {{- end -}}
+  {{- end -}}
+  {{- $innerClass := printf "button-inner variant-%s size-%s" $variant $size -}}
+  {{- if eq $iconPosition "after" }}{{ $innerClass = printf "%s icon-after" $innerClass }}{{ end -}}
+  {{- if $hideText }}{{ $innerClass = printf "%s icon-only" $innerClass }}{{ end -}}
+  <span class="button{{ with .class }} {{ . }}{{ end }}">
+    {{- printf `<%s class="%s"%s>` $tag $innerClass $tagAttrs | safeHTML -}}
+    {{- partial "components/building-blocks/core-elements/icon/icon.html" (dict "name" $iconName "color" $iconColor "size" "none") -}}
+    {{- if not $hideText -}}
+      <span class="label-text"{{ if $isEditable }} data-editable="text" data-prop="{{ $dataProp }}"{{ end }}>{{ $text }}</span>
+    {{- end -}}
+    {{- printf "</%s>" $tag | safeHTML -}}
+  </span>
+{{- end -}}

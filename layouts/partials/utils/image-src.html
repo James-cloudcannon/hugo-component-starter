@@ -1,0 +1,8 @@
+{{- $source := . -}}
+{{- $result := $source -}}
+{{- if hasPrefix $source "/assets/" -}}
+  {{- with resources.Get (strings.TrimPrefix "/assets/" $source) -}}
+    {{- $result = .RelPermalink -}}
+  {{- end -}}
+{{- end -}}
+{{- return $result -}}

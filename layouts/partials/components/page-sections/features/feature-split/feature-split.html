@@ -1,0 +1,85 @@
+{{- $eyebrow := .eyebrow | default "" -}}
+{{- $heading := .heading | default "" -}}
+{{- $subtext := .subtext | default "" -}}
+{{- $buttonSections := .buttonSections | default slice -}}
+{{- $imageSource := .imageSource | default "" -}}
+{{- $imageAlt := .imageAlt | default "" -}}
+{{- $imageAspectRatio := .imageAspectRatio | default "portrait" -}}
+{{- $imageRounded := true -}}
+{{- if isset . "imageRounded" -}}{{- $imageRounded = eq true .imageRounded -}}{{- end -}}
+{{- $reverse := eq true (.reverse | default false) -}}
+{{- $minSplitWidth := 800 -}}
+{{- $firstContent := partial "components/building-blocks/core-elements/simple-text/simple-text.html" (dict
+  "class" "eyebrow"
+  "data-prop" "eyebrow"
+  "text" $eyebrow
+) -}}
+{{- $firstContent = print $firstContent (partial "components/building-blocks/core-elements/heading/heading.html" (dict
+  "level" "h2"
+  "size" "lg"
+  "data-prop" "heading"
+  "text" $heading
+)) -}}
+{{- $firstContent = print $firstContent (partial "components/building-blocks/core-elements/text/text.html" (dict
+  "class" "subtext"
+  "data-prop" "subtext"
+  "text" $subtext
+)) -}}
+{{- $firstContent = print $firstContent (partial "components/building-blocks/wrappers/button-group/button-group.html" (dict
+  "class" "feature-buttons"
+  "buttonSections" $buttonSections
+  "direction" "row"
+  "alignmentHorizontal" "start"
+  "data-children-prop" "buttonSections"
+)) -}}
+{{- $imageClass := "feature-split-image" -}}
+{{- if $reverse }}{{ $imageClass = "feature-split-image reverse" }}{{ end -}}
+{{- $secondContent := partial "components/building-blocks/core-elements/image/image.html" (dict
+  "class" $imageClass
+  "source" $imageSource
+  "alt" $imageAlt
+  "rounded" $imageRounded
+  "aspectRatio" $imageAspectRatio
+  "data-prop-src" "imageSource"
+  "data-prop-alt" "imageAlt"
+) -}}
+{{- $content := partial "components/building-blocks/wrappers/split/split.html" (dict
+  "class" "feature-split-layout"
+  "distributionMode" "flexible-fixed"
+  "fixedWidth" "400"
+  "minSplitWidth" $minSplitWidth
+  "reverse" $reverse
+  "alignmentVertical" "center"
+  "gap" "2xl"
+  "reverseOrderOnMobile" true
+  "firstColumnContent" (print $firstContent)
+  "secondColumnContent" (print $secondContent)
+) -}}
+{{ partial "components/page-sections/builders/custom-section/custom-section.html" (dict
+  "class" (trim (printf "feature-split %s" (.class | default "")) " ")
+  "label" .sectionLabel
+  "id" .id
+  "maxContentWidth" (.maxContentWidth | default "xl")
+  "paddingHorizontal" (.paddingHorizontal | default "lg")
+  "paddingVertical" (.paddingVertical | default "4xl")
+  "colorScheme" (.colorScheme | default "inherit")
+  "lockColorScheme" .lockColorScheme
+  "backgroundColor" .backgroundColor
+  "background" .background
+  "useDefaultEditableBinding" (.useDefaultEditableBinding | default false)
+  "content" (print $content)
+) }}
+{{- if eq $imageAspectRatio "portrait" }}
+  <style>
+    @container feature-split-layout (min-width: {{ $minSplitWidth }}px) {
+    .feature-split-image.image.rounded.reverse {
+        border-top-right-radius: 0;
+        border-bottom-right-radius: 0;
+    }
+    .feature-split-image.image.rounded:not(.reverse) {
+        border-top-left-radius: 0;
+        border-bottom-left-radius: 0;
+    }
+    }
+  </style>
+{{- end }}

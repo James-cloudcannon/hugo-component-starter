@@ -1,0 +1,6 @@
+{{- $aspectRatio := .aspectRatio | default "landscape" -}}
+<div class="embed-wrapper{{ with .class }} {{ . }}{{ end }}">
+  <div class="embed-content ratio-{{ $aspectRatio }}">
+    {{- with .html }}{{ . | safeHTML }}{{ end -}}
+  </div>
+</div>

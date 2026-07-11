@@ -1,0 +1,65 @@
+{{- $distributionMode := .distributionMode | default "half" -}}
+{{- $alignmentVertical := .alignmentVertical | default "top" -}}
+{{- $reverse := eq true (.reverse | default false) -}}
+{{- $reverseOrderOnMobile := true -}}
+{{- if isset . "reverseOrderOnMobile" -}}
+  {{- $reverseOrderOnMobile = eq true .reverseOrderOnMobile -}}
+{{- end -}}
+{{- $minSplitWidth := .minSplitWidth | default 700 -}}
+{{- $gap := .gap | default "lg" -}}
+{{- $firstContent := .firstContent | default "" -}}
+{{- $secondContent := .secondContent | default "" -}}
+{{- $firstPaneContent := cond $reverse $secondContent $firstContent -}}
+{{- $secondPaneContent := cond $reverse $firstContent $secondContent -}}
+{{- $reverseMap := dict
+  "third-two-thirds" "two-thirds-third"
+  "two-thirds-third" "third-two-thirds"
+  "quarter-three-quarters" "three-quarters-quarter"
+  "three-quarters-quarter" "quarter-three-quarters"
+  "fixed-flexible" "flexible-fixed"
+  "flexible-fixed" "fixed-flexible"
+  "half" "half"
+-}}
+{{- $finalDistributionMode := $distributionMode -}}
+{{- if $reverse -}}
+  {{- $finalDistributionMode = index $reverseMap $distributionMode | default $distributionMode -}}
+{{- end -}}
+{{- $splitId := printf "split-%s" (substr (md5 (printf "%v" .)) 0 12) -}}
+{{- $id := .id | default "" -}}
+{{- if and (eq $id "") .label -}}
+  {{- $id = trim (replaceRE "[^a-z0-9]+" "-" (lower .label)) "-" -}}
+{{- end -}}
+<section class="split{{ with .class }} {{ . }}{{ end }}"{{ with $id }} id="{{ . }}"{{ end }}>
+  <div class="split-inner align-{{ $alignmentVertical }} {{ $finalDistributionMode }} gap-{{ $gap }}{{ if $reverse }} reversed{{ end }}" data-split-id="{{ $splitId }}"{{ with .fixedWidth }} style="{{ printf "--split-fixed-width: %vpx;" . | safeCSS }}"{{ end }}>
+    <div class="pane first">
+      {{ $firstPaneContent | safeHTML }}
+    </div>
+    <div class="pane second">
+      {{ $secondPaneContent | safeHTML }}
+    </div>
+  </div>
+</section>
+
+{{- if gt $minSplitWidth 0 }}
+  {{- $reverseCss := "" -}}
+  {{- if $reverseOrderOnMobile -}}
+    {{- $reverseCss = printf `
+      .split-inner.reversed[data-split-id="%s"] .pane.first {
+        order: 2;
+      }
+      .split-inner.reversed[data-split-id="%s"] .pane.second {
+        order: 1;
+      }
+      ` $splitId $splitId -}}
+  {{- end -}}
+  <style>
+    {{ printf `
+    @container (max-width: %vpx) {
+      .split-inner[data-split-id="%s"] {
+        grid-template-columns: var(--split-columns-mobile);
+      }
+      %s
+    }
+  ` $minSplitWidth $splitId $reverseCss | safeCSS }}
+  </style>
+{{- end }}

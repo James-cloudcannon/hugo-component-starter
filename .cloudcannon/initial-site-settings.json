@@ -1,0 +1,16 @@
+{
+    "ssg": "hugo",
+    "build": {
+      "install_command": "npm ci",
+      "build_command": "npm run build",
+      "output_path": "public",
+      "preserved_paths": ".hugo_cache/,resources/",
+      "hugoVersion": "0.147.6",
+      "environment_variables": [
+        {
+          "key": "HUGO_CACHEDIR",
+          "value": "/usr/local/__site/src/.hugo_cache/"
+        }
+      ]
+    }
+}

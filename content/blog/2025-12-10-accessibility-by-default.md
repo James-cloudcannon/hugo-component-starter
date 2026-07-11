@@ -1,0 +1,33 @@
+---
+title: Accessibility Shouldn't Be an Afterthought
+description: >-
+  Good defaults make inclusive design automatic: semantic structure, focusable controls, and
+  patterns that work for more people without extra ceremony.
+date: 2025-12-10
+author: Helen Kim
+image: /assets/images/component-docs/quiet-street.jpg
+tags:
+  - Accessibility
+  - Design
+  - Development
+---
+
+Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur.
+
+Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum. Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium doloremque laudantium, totam rem aperiam, eaque ipsa quae ab illo inventore veritatis et quasi architecto beatae vitae dicta sunt explicabo.
+
+{{< testimonial-section authorDescription="Accessibility Advocate, Inclusive Design Co" authorImage="/assets/images/component-docs/profile4.jpg" authorName="Emma Rodriguez" paddingVertical="sm" class="wide" text="Finally, a starter that treats accessibility as a foundation, not an add-on. Every component works with screen readers and keyboards from day one. It's refreshing to work with a system that values inclusive design by default." >}}
+
+Nemo enim ipsam voluptatem quia voluptas sit aspernatur aut odit aut fugit, sed quia consequuntur magni dolores eos qui ratione voluptatem sequi nesciunt. Neque porro quisquam est, qui dolorem ipsum quia dolor sit amet, consectetur, adipisci velit, sed quia non numquam eius modi tempora incidunt ut labore et dolore magnam aliquam quaerat voluptatem.
+
+Ut enim ad minima veniam, quis nostrum exercitationem ullam corporis suscipit laboriosam, nisi ut aliquid ex ea commodi consequatur. Quis autem vel eum iure reprehenderit qui in ea voluptate velit esse quam nihil molestiae consequatur, vel illum qui dolorem eum fugiat quo voluptas nulla pariatur.
+
+Doloremque laudantium, totam rem aperiam, eaque ipsa quae ab illo inventore veritatis.
+
+Et quasi architecto beatae vitae dicta sunt explicabo. Nemo enim ipsam voluptatem quia voluptas sit.
+
+At vero eos et accusamus et iusto odio dignissimos ducimus qui blanditiis praesentium voluptatum deleniti atque corrupti quos dolores et quas molestias excepturi sint occaecati cupiditate non provident, similique sunt in culpa qui officia deserunt mollitia animi, id est laborum et dolorum fuga.
+
+{{< cta-center colorScheme="dark" backgroundColor="base" heading="Accessibility built in, not bolted on" subtext="Every component works for everyone from the start." rounded=true class="wide" style="margin-top: var(--spacing-xl);" >}}
+{{< cta-button text="Explore Components" link="/component-docs/" variant="primary" size="md" >}}
+{{< /cta-center >}}

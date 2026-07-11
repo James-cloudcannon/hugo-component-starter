@@ -1,0 +1,42 @@
+{{- $items := .items | default slice -}}
+{{- $navigationPosition := .navigationPosition | default "start" -}}
+{{- $label := .label | default "" -}}
+{{- $content := .content | default "" -}}
+{{- if or ._component (gt (len $items) 0) (ne $content "") -}}
+  {{- $childrenProp := "" -}}
+  {{- with index . "data-children-prop" -}}{{- $childrenProp = . -}}{{- end -}}
+  {{- if and (eq $childrenProp "") .useDefaultEditableBinding -}}{{- $childrenProp = "items" -}}{{- end -}}
+  {{- $id := .id | default "" -}}
+  {{- if and (eq $id "") (ne $label "") -}}
+    {{- $id = strings.Trim (replaceRE "[^a-z0-9]+" "-" (lower $label)) "-" -}}
+  {{- end -}}
+  {{- $uid := 0 -}}
+  {{- with page -}}
+    {{- $uid = .Store.Get "contentSelectorCount" | default 0 -}}
+    {{- .Store.Set "contentSelectorCount" (add $uid 1) -}}
+  {{- end -}}
+  {{- $groupName := printf "tabs-%v" $uid -}}
+  <section class="content-selector{{ with .class }} {{ . }}{{ end }}"{{ with $id }} id="{{ . }}"{{ end }} data-init="content-selector">
+    <div class="content-selector-items nav-{{ $navigationPosition }}" data-uid="{{ $uid }}" role="tablist"{{ if ne $childrenProp "" }} data-editable="array" data-prop="{{ $childrenProp }}"{{ end }}>
+      {{- if ne $content "" -}}
+        {{ $content | safeHTML }}
+      {{- else -}}
+        {{- range $index, $item := $items }}
+          {{ partial "components/building-blocks/wrappers/content-selector/content-selector-panel.html" (dict
+            "title" $item.title
+            "subtext" $item.subtext
+            "iconName" $item.iconName
+            "iconColor" $item.iconColor
+            "contentSections" $item.contentSections
+            "_component" $item._component
+            "checked" (eq $index 0)
+            "groupName" $groupName
+            "navigationPosition" $navigationPosition
+            "useDefaultEditableBinding" (ne $childrenProp "")
+            "data-editable" "array-item"
+          ) }}
+        {{- end }}
+      {{- end -}}
+    </div>
+  </section>
+{{- end -}}

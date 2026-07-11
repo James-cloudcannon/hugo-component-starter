@@ -1,0 +1,11 @@
+{{- $number := .number | default 0 -}}
+{{- $alignmentHorizontal := .alignmentHorizontal | default "start" -}}
+{{- $startNumber := int (math.Floor (mul (float $number) 0.2)) -}}
+{{- $duration := 500 -}}
+<div class="counter{{ with .class }} {{ . }}{{ end }}" data-init="counter">
+  <span class="counter-inner alignment-{{ $alignmentHorizontal }}{{ with .size }} size-{{ . }}{{ end }}">
+    {{- with .prefix }}<span class="prefix">{{ . }}</span>{{ end -}}
+    <span class="number" data-target="{{ $number }}" data-start="{{ $startNumber }}" data-duration="{{ $duration }}" aria-live="off">{{ $number }}</span>
+    {{- with .suffix }}<span class="suffix">{{ . }}</span>{{ end -}}
+  </span>
+</div>

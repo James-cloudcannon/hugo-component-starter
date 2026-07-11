@@ -1,0 +1,27 @@
+{{- $text := .text | default "" -}}
+{{- $content := .content | default "" -}}
+{{- $hasText := ne (trim $text " ") "" -}}
+{{- $hasContent := ne (trim $content " ") "" -}}
+{{- if or ._component $hasText $hasContent -}}
+  {{- $size := .size | default "md" -}}
+  {{- $alignmentHorizontal := .alignmentHorizontal | default "start" -}}
+  {{- $isEditable := or .useDefaultEditableBinding (isset . "data-prop") -}}
+  {{- $dataProp := index . "data-prop" | default "text" -}}
+  {{- $markdownText := "" -}}
+  {{- if $text }}{{ $markdownText = replace ($text | markdownify) "\n" "<br />" }}{{ end -}}
+  {{- $rootAttrs := "" -}}
+  {{- range $key, $value := (.attrs | default dict) -}}
+    {{- $rootAttrs = printf `%s %s=%q` $rootAttrs $key $value -}}
+  {{- end -}}
+  <div class="simple-text{{ with .class }} {{ . }}{{ end }}"{{ with .style }} style="{{ . | safeCSS }}"{{ end }}{{ $rootAttrs | safeHTMLAttr }}>
+    <p class="simple-text-content{{ with $size }} size-{{ . }}{{ end }} align-{{ $alignmentHorizontal }}">
+      <span class="simple-text-inner"{{ if $isEditable }} data-editable="text" data-prop="{{ $dataProp }}"{{ end }}>
+        {{- if $hasContent -}}
+          {{- $content | safeHTML -}}
+        {{- else -}}
+          {{- $markdownText | safeHTML -}}
+        {{- end -}}
+      </span>
+    </p>
+  </div>
+{{- end -}}

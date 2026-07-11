@@ -1,0 +1,21 @@
+{{- $text := .text | default "" -}}
+{{- $iconName := .iconName | default "" -}}
+{{- $iconColor := .iconColor | default "default" -}}
+{{- $showIcon := cond (isset . "showIcon") .showIcon true -}}
+{{- $isEditable := or .useDefaultEditableBinding (isset . "data-prop") -}}
+{{- $dataProp := index . "data-prop" | default "text" -}}
+{{- $hasIcon := and $showIcon (ne $iconName "") -}}
+<li class="item{{ with .class }} {{ . }}{{ end }}{{ if $hasIcon }} list-item-has-icon{{ end }}"{{ with index . "data-id" }} data-id="{{ . }}"{{ end }}{{ with index . "data-editable" }} data-editable="{{ . }}"{{ end }}>
+  {{- if $hasIcon -}}
+    {{ partial "components/building-blocks/core-elements/icon/icon.html" (dict "name" $iconName "color" $iconColor "size" "none" "class" "list-icon") }}
+  {{- end -}}
+  {{- if .link -}}
+    <a href="{{ .link }}" class="item-inner">
+      <p{{ if $isEditable }} data-editable="text" data-prop="{{ $dataProp }}"{{ end }}>{{ with $text }}{{ . | markdownify }}{{ end }}</p>
+    </a>
+  {{- else -}}
+    <span class="item-inner">
+      <p{{ if $isEditable }} data-editable="text" data-prop="{{ $dataProp }}"{{ end }}>{{ with $text }}{{ . | markdownify }}{{ end }}</p>
+    </span>
+  {{- end -}}
+</li>

@@ -1,0 +1,9 @@
+{{ range . }}
+  {{ $segments := split ._component "/" }}
+  {{ $path := printf "components/%s/%s.html" ._component (index $segments (sub (len $segments) 1)) }}
+  <div data-editable="array-item" data-component="{{ ._component }}" data-id="{{ ._component }}">
+    {{ if templates.Exists (printf "partials/%s" $path) }}
+      {{ partial $path (merge . (dict "useDefaultEditableBinding" true)) }}
+    {{ end }}
+  </div>
+{{ end }}

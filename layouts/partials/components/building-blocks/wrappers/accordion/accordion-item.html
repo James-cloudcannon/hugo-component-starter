@@ -1,0 +1,11 @@
+{{- $useDefault := eq true (.useDefaultEditableBinding | default false) -}}
+{{- $effectiveChildrenProp := index . "data-children-prop" | default (cond $useDefault "contentSections" "") -}}
+<details class="accordion-item"{{ if eq true (.isOpen | default false) }} open{{ end }}{{ with .accordionName }} name="{{ . }}"{{ end }}{{ with index . "data-editable" }} data-editable="{{ . }}"{{ end }}{{ with index . "data-id" }} data-id="{{ . }}"{{ end }}>
+  <summary class="accordion-item-title">
+    <span class="accordion-item-title-text">{{ .title }}</span>
+    {{ partial "components/building-blocks/core-elements/icon/icon.html" (dict "name" "chevron-down" "size" "none" "class" "accordion-item-icon") }}
+  </summary>
+  <div class="accordion-item-detail"{{ if ne $effectiveChildrenProp "" }} data-editable="array" data-prop="{{ $effectiveChildrenProp }}"{{ end }}>
+    {{ with .contentSections }}{{ partial "utils/render-blocks.html" . }}{{ end }}
+  </div>
+</details>

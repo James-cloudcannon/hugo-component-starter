@@ -1,0 +1,18 @@
+{{- $title := .title | default "" -}}
+{{- $text := .text | default "" -}}
+{{- $hasTitle := ne (trim $title " ") "" -}}
+{{- $hasText := ne (trim $text " ") "" -}}
+{{- if or ._component (and $hasTitle $hasText) -}}
+  {{- $titleEditable := or .useDefaultEditableBinding (isset . "data-prop-title") -}}
+  {{- $titleProp := index . "data-prop-title" | default "title" -}}
+  {{- $contentEditable := or .useDefaultEditableBinding (isset . "data-prop-content") -}}
+  {{- $contentProp := index . "data-prop-content" | default "text" -}}
+  <div class="definition-list-item"{{ with index . "data-id" }} data-id="{{ . }}"{{ end }}{{ with index . "data-editable" }} data-editable="{{ . }}"{{ end }}>
+    <dt class="title{{ with .class }} {{ . }}{{ end }}" role="term"{{ if $titleEditable }} data-editable="text" data-prop="{{ $titleProp }}"{{ end }}>
+      <span{{ if $titleEditable }} data-editable="text" data-prop="{{ $titleProp }}"{{ end }}>{{ $title }}</span>
+    </dt>
+    <dd class="content{{ with .class }} {{ . }}{{ end }}" role="definition">
+      <span{{ if $contentEditable }} data-editable="text" data-prop="{{ $contentProp }}"{{ end }}>{{ $text }}</span>
+    </dd>
+  </div>
+{{- end -}}

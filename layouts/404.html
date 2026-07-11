@@ -1,0 +1,26 @@
+{{ define "main" }}
+  {{- $sectionArgs := dict
+    "maxContentWidth" "xl"
+    "paddingHorizontal" "lg"
+    "paddingVertical" "none"
+    "colorScheme" "inherit"
+    "backgroundColor" "base"
+  -}}
+  <main data-pagefind-ignore="all">
+    {{ partial "components/page-sections/builders/custom-section/custom-section-open.html" $sectionArgs }}
+      <div class="not-found">
+        <h1>Page not found</h1>
+        <p>Something went wrong, or this page has moved.</p>
+        {{ partial "components/building-blocks/core-elements/button/button.html" (dict
+          "text" "Go to home"
+          "link" "/"
+          "variant" "primary"
+          "size" "md"
+          "hideText" false
+          "iconName" ""
+          "iconPosition" "before"
+        ) }}
+      </div>
+    {{ partial "components/page-sections/builders/custom-section/custom-section-close.html" $sectionArgs }}
+  </main>
+{{ end }}

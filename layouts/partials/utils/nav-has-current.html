@@ -1,0 +1,12 @@
+{{- $item := .item -}}
+{{- $currentPath := .currentPath -}}
+{{- $itemPath := $item.path | default "" -}}
+{{- $result := and (ne $itemPath "") (eq $itemPath $currentPath) -}}
+{{- if not $result -}}
+  {{- range $item.children | default slice -}}
+    {{- if partial "utils/nav-has-current.html" (dict "item" . "currentPath" $currentPath) -}}
+      {{- $result = true -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}
+{{- return (eq true $result) -}}

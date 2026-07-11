@@ -1,0 +1,31 @@
+{{- $heading := .heading | default "Frequently Asked Questions" -}}
+{{- $items := .items | default slice -}}
+{{- $label := .label | default "About FAQ" -}}
+{{- $content := partial "components/building-blocks/core-elements/heading/heading.html" (dict
+  "level" "h2"
+  "size" "lg"
+  "alignmentHorizontal" "center"
+  "text" $heading
+  "data-prop" "heading"
+) -}}
+{{- $content = print $content (partial "components/building-blocks/wrappers/accordion/accordion.html" (dict
+  "label" $label
+  "singleOpen" true
+  "openFirst" false
+  "items" $items
+  "data-children-prop" "items"
+)) -}}
+{{ partial "components/page-sections/builders/custom-section/custom-section.html" (dict
+  "class" (trim (printf "faq-section %s" (.class | default "")) " ")
+  "label" .sectionLabel
+  "id" .id
+  "maxContentWidth" (.maxContentWidth | default "xl")
+  "paddingHorizontal" (.paddingHorizontal | default "lg")
+  "paddingVertical" (.paddingVertical | default "4xl")
+  "colorScheme" (.colorScheme | default "inherit")
+  "lockColorScheme" .lockColorScheme
+  "backgroundColor" .backgroundColor
+  "background" .background
+  "useDefaultEditableBinding" (.useDefaultEditableBinding | default false)
+  "content" $content
+) }}

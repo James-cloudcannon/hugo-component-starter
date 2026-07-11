@@ -1,0 +1,36 @@
+{{- $items := .items | default slice -}}
+{{- $content := .content | default "" -}}
+{{- if or ._component (gt (len $items) 0) (ne $content "") -}}
+  {{- $layout := .layout | default "center" -}}
+  {{- $minItemWidth := .minItemWidth | default 200 -}}
+  {{- $maxItemWidth := .maxItemWidth | default 320 -}}
+  {{- $gap := .gap | default "md" -}}
+  {{- $useDefault := eq true (.useDefaultEditableBinding | default false) -}}
+  {{- $effectiveChildrenProp := index . "data-children-prop" | default (cond $useDefault "items" "") -}}
+  {{- $id := .id | default "" -}}
+  {{- if and (eq $id "") .label -}}
+    {{- $id = trim (replaceRE "[^a-z0-9]+" "-" (lower .label)) "-" -}}
+  {{- end -}}
+  {{- $gridSpacing := cond (eq $gap "none") "0px" (printf "var(--spacing-%s)" $gap) -}}
+  {{- $gridStyles := printf "--min-item-width: %vpx; --max-item-width: %vpx; --grid-spacing: %s" $minItemWidth $maxItemWidth $gridSpacing -}}
+  {{- with .style -}}
+    {{- $gridStyles = printf "%s; %s" $gridStyles . -}}
+  {{- end -}}
+  <div class="grid{{ with .class }} {{ . }}{{ end }}"{{ with $id }} id="{{ . }}"{{ end }}>
+    <div{{ if ne $effectiveChildrenProp "" }} data-editable="array" data-prop="{{ $effectiveChildrenProp }}" data-direction="row"{{ end }} class="grid-inner layout-{{ $layout }}" style="{{ $gridStyles | safeCSS }}">
+      {{- if ne $content "" -}}
+        {{ $content | safeHTML }}
+      {{- else -}}
+        {{- range $item := $items }}
+          {{- $extras := dict
+            "data-id" "building-blocks/wrappers/grid/grid-item"
+            "data-editable" "array-item"
+            "class" (printf "layout-%s" $layout)
+            "useDefaultEditableBinding" (ne $effectiveChildrenProp "")
+          -}}
+          {{ partial "components/building-blocks/wrappers/grid/grid-item.html" (merge $extras $item) }}
+        {{- end }}
+      {{- end -}}
+    </div>
+  </div>
+{{- end -}}

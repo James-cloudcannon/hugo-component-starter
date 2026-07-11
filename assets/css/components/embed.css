@@ -1,0 +1,30 @@
+  @layer components {
+    .embed-wrapper {
+      margin-top: var(--spacing-lg);
+
+      > .embed-content {
+        > iframe {
+          border: none;
+          display: block;
+          height: 100%;
+          width: 100%;
+        }
+
+        &.ratio-square {
+          aspect-ratio: var(--ratio-square);
+        }
+
+        &.ratio-landscape {
+          aspect-ratio: var(--ratio-landscape);
+        }
+
+        &.ratio-portrait {
+          aspect-ratio: var(--ratio-portrait);
+        }
+
+        &.ratio-widescreen {
+          aspect-ratio: var(--ratio-widescreen);
+        }
+      }
+    }
+  }

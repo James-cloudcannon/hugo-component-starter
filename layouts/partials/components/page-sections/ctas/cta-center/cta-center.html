@@ -1,0 +1,34 @@
+{{- $heading := .heading | default "" -}}
+{{- $subtext := .subtext | default "" -}}
+{{- $buttonSections := .buttonSections | default slice -}}
+{{- $content := partial "components/building-blocks/core-elements/heading/heading.html" (dict
+  "level" "h2"
+  "size" "xl"
+  "alignmentHorizontal" "center"
+  "data-prop" "heading"
+  "text" $heading
+) -}}
+{{- $content = print $content (partial "components/building-blocks/core-elements/text/text.html" (dict
+  "alignmentHorizontal" "center"
+  "data-prop" "subtext"
+  "text" $subtext
+)) -}}
+{{- $content = print $content (partial "components/building-blocks/wrappers/button-group/button-group.html" (dict
+  "class" "buttonSections"
+  "buttonSections" $buttonSections
+  "alignmentHorizontal" "center"
+  "data-children-prop" "buttonSections"
+)) -}}
+{{ partial "components/page-sections/builders/custom-section/custom-section.html" (dict
+  "class" (trim (printf "cta-center %s" (.class | default "")) " ")
+  "label" .sectionLabel
+  "id" .id
+  "maxContentWidth" (.maxContentWidth | default "lg")
+  "paddingHorizontal" (.paddingHorizontal | default "lg")
+  "paddingVertical" (.paddingVertical | default "4xl")
+  "colorScheme" (.colorScheme | default "inherit")
+  "backgroundColor" .backgroundColor
+  "background" .background
+  "useDefaultEditableBinding" (.useDefaultEditableBinding | default false)
+  "content" $content
+) }}

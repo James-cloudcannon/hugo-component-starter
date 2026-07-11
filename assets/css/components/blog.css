@@ -1,0 +1,126 @@
+.post-container.custom-section > .outer-content > .content {
+  padding-bottom: 0 !important;
+}
+
+.post-meta {
+  color: var(--color-text-muted);
+  margin-bottom: var(--spacing-sm);
+}
+
+.post-title {
+  margin-bottom: var(--spacing-xs);
+}
+
+.post-description {
+  color: var(--color-text-muted);
+  margin-bottom: 0;
+  margin-top: var(--spacing-xs);
+}
+
+.post-tags {
+  color: var(--color-text-muted);
+  font-size: var(--font-size-sm);
+  margin-bottom: 0;
+  margin-top: var(--spacing-sm);
+}
+
+.post {
+  display: grid;
+  grid-template-columns:
+    minmax(0, 1fr)
+    minmax(0, 70ch)
+    minmax(0, 1fr);
+  margin-inline: auto;
+  margin-top: var(--spacing-xl);
+}
+
+.post > * {
+  grid-column: 2;
+}
+
+.post > .wide,
+.post > pre,
+.post > .highlight,
+.post > .image,
+.post > .video {
+  grid-column: 1 / -1;
+}
+
+.post > h1,
+.post > h2,
+.post > h3,
+.post > h4,
+.post > h5,
+.post > h6 {
+  margin-bottom: 0;
+  margin-top: 1rem;
+}
+
+.post > h1:first-child,
+.post > h2:first-child,
+.post > h3:first-child,
+.post > h4:first-child,
+.post > h5:first-child,
+.post > h6:first-child {
+  margin-top: 0;
+}
+
+.post > .astro-code,
+.post > .highlight {
+  margin-block: var(--spacing-xl);
+}
+
+.post-image {
+  margin-top: var(--spacing-xl);
+}
+
+.post-tags .post-tag-link {
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.15em;
+}
+
+.post-tags .post-tag-link:hover {
+  color: var(--color-text-strong);
+  text-decoration-thickness: 2px;
+}
+
+.blog-list-breadcrumb {
+  color: var(--color-text-muted);
+  font-size: var(--font-size-sm);
+}
+
+.blog-list-breadcrumb a {
+  color: var(--color-text-strong);
+  text-decoration: underline;
+  text-underline-offset: 0.12em;
+}
+
+.blog-list-breadcrumb a:hover {
+  color: var(--color-text-strong);
+  text-decoration-thickness: 2px;
+}
+
+.blog-list-breadcrumb-current {
+  color: var(--color-text-strong);
+  font-weight: var(--font-weight-medium);
+}
+
+.not-found {
+  box-sizing: border-box;
+  margin-inline: auto;
+  max-width: 36rem;
+  padding: var(--spacing-4xl) var(--spacing-xl);
+  text-align: center;
+}
+
+.not-found h1 {
+  font-size: var(--font-size-3xl);
+  margin: 0 0 var(--spacing-md);
+}
+
+.not-found p {
+  color: var(--color-text-muted);
+  margin: 0 0 var(--spacing-xl);
+}

@@ -1,0 +1,102 @@
+{{- $source := .source -}}
+{{- $alt := .alt | default "" -}}
+{{- $sizes := .sizes | default "(max-width: 1280px) 100vw, 1280px" -}}
+{{- $widths := .widths | default (slice 640 1280 2560) -}}
+{{- $priority := .priority | default false -}}
+{{- $aspectRatio := .aspectRatio -}}
+{{- $positionVertical := .positionVertical | default "center" -}}
+{{- $positionHorizontal := .positionHorizontal | default "center" -}}
+{{- $hasValidSrc := and $source (ne (trim $source " ") "") -}}
+{{- if or ._component $hasValidSrc -}}
+  {{- $isEditable := or .useDefaultEditableBinding (isset . "data-prop-src") (isset . "data-prop-alt") -}}
+  {{- $dataPropSrc := index . "data-prop-src" | default "source" -}}
+  {{- $dataPropAlt := index . "data-prop-alt" | default "alt" -}}
+  {{- $positionClass := printf "position-%s-%s" $positionVertical $positionHorizontal -}}
+  {{- $effectiveSizes := cond (eq true $priority) $sizes (printf "auto, %s" $sizes) -}}
+  {{- $loading := cond (eq true $priority) "eager" "lazy" -}}
+  {{- $decoding := cond (eq true $priority) "sync" "async" -}}
+
+  {{- $entries := slice (dict "source" $source "wrapperClass" (cond (ne (.alternateSource | default "") "") "image-primary" "") "editable" $isEditable) -}}
+  {{- with .alternateSource -}}
+    {{- if ne (trim . " ") "" -}}
+      {{- $entries = $entries | append (dict "source" . "wrapperClass" "image-alternate" "editable" false) -}}
+    {{- end -}}
+  {{- end -}}
+
+  <div class="image{{ with .class }} {{ . }}{{ end }}">
+    <div class="image-inner{{ if $aspectRatio }} ratio ratio-{{ $aspectRatio }}{{ end }} {{ $positionClass }}{{ if .rounded }} rounded{{ end }}{{ if .background }} background{{ end }}">
+      {{- range $entry := $entries -}}
+        {{- $entrySource := $entry.source -}}
+        {{- $resource := "" -}}
+        {{- $isSvg := strings.HasSuffix (lower $entrySource) ".svg" -}}
+        {{- if and (hasPrefix $entrySource "/assets/") (not $isSvg) (not site.Params.ENV_CLIENT) -}}
+          {{- $resource = resources.Get (strings.TrimPrefix "/assets/" $entrySource) -}}
+        {{- end -}}
+        {{- $editableAttrs := "" -}}
+        {{- if $entry.editable -}}
+          {{- $editableAttrs = printf ` data-editable="image" data-prop-src="%s" data-prop-alt="%s"` $dataPropSrc $dataPropAlt -}}
+        {{- end -}}
+        {{- range $key, $value := ($.imageElementAttributes | default dict) -}}
+          {{- $editableAttrs = printf `%s %s=%q` $editableAttrs $key $value -}}
+        {{- end -}}
+        {{- if $entry.wrapperClass }}<div class="{{ $entry.wrapperClass }}">{{ end -}}
+        {{- if $resource -}}
+          {{- $imageWidth := $.width | default $resource.Width -}}
+          {{- $imageHeight := $.height | default $resource.Height -}}
+          {{- $finalWidth := $imageWidth -}}
+          {{- $finalHeight := $imageHeight -}}
+          {{- $anchor := "" -}}
+          {{- $ratios := dict "square" 1.0 "landscape" (div 4.0 3.0) "portrait" (div 3.0 4.0) "widescreen" (div 16.0 9.0) "horizontal-strip" (div 16.0 5.0) -}}
+          {{- $anchors := dict "top-left" "TopLeft" "top-center" "Top" "top-right" "TopRight" "center-left" "Left" "center-center" "Center" "center-right" "Right" "bottom-left" "BottomLeft" "bottom-center" "Bottom" "bottom-right" "BottomRight" -}}
+          {{- if and $aspectRatio (ne $aspectRatio "none") -}}
+            {{- with index $ratios $aspectRatio -}}
+              {{- $targetAspect := . -}}
+              {{- $heightFromWidth := div (float $imageWidth) $targetAspect -}}
+              {{- if le $heightFromWidth (float $imageHeight) -}}
+                {{- $finalWidth = $imageWidth -}}
+                {{- $finalHeight = int (math.Round $heightFromWidth) -}}
+              {{- else -}}
+                {{- $finalWidth = int (math.Round (mul (float $imageHeight) $targetAspect)) -}}
+                {{- $finalHeight = $imageHeight -}}
+              {{- end -}}
+              {{- $anchor = index $anchors (printf "%s-%s" $positionVertical $positionHorizontal) | default "Center" -}}
+            {{- end -}}
+          {{- end -}}
+          {{- $filteredWidths := slice -}}
+          {{- range $w := $widths -}}
+            {{- if le (int $w) $finalWidth -}}{{- $filteredWidths = $filteredWidths | append (int $w) -}}{{- end -}}
+          {{- end -}}
+          {{- if eq (len $filteredWidths) 0 -}}{{- $filteredWidths = slice $finalWidth -}}{{- end -}}
+          {{- $srcsetParts := slice -}}
+          {{- range $w := $filteredWidths -}}
+            {{- $variant := "" -}}
+            {{- if $anchor -}}
+              {{- $h := int (math.Round (mul (float $w) (div (float $finalHeight) (float $finalWidth)))) -}}
+              {{- $variant = $resource.Fill (printf "%dx%d %s webp" $w $h $anchor) -}}
+            {{- else -}}
+              {{- $variant = $resource.Resize (printf "%dx webp" $w) -}}
+            {{- end -}}
+            {{- $srcsetParts = $srcsetParts | append (printf "%s %dw" $variant.RelPermalink $w) -}}
+          {{- end -}}
+          {{- $fallback := "" -}}
+          {{- if $anchor -}}
+            {{- $fallback = $resource.Fill (printf "%dx%d %s" $finalWidth $finalHeight $anchor) -}}
+          {{- else if ne $finalWidth $resource.Width -}}
+            {{- $fallback = $resource.Resize (printf "%dx" $finalWidth) -}}
+          {{- else -}}
+            {{- $fallback = $resource -}}
+          {{- end -}}
+          <picture>
+            <source type="image/webp" srcset="{{ delimit $srcsetParts ", " }}" sizes="{{ $effectiveSizes }}" />
+            <img src="{{ $fallback.RelPermalink }}" alt="{{ $alt }}" loading="{{ $loading }}" decoding="{{ $decoding }}"{{ if $priority }} fetchpriority="high"{{ end }} width="{{ $finalWidth }}" height="{{ $finalHeight }}"{{ $editableAttrs | safeHTMLAttr }} />
+          </picture>
+        {{- else -}}
+          <picture>
+            <img src="{{ partial "utils/image-src.html" $entrySource }}" alt="{{ $alt }}" loading="{{ $loading }}" decoding="{{ $decoding }}"{{ if $priority }} fetchpriority="high"{{ end }}{{ with $.width }} width="{{ . }}"{{ end }}{{ with $.height }} height="{{ . }}"{{ end }}{{ $editableAttrs | safeHTMLAttr }} />
+          </picture>
+        {{- end -}}
+        {{- if $entry.wrapperClass }}</div>{{ end -}}
+      {{- end -}}
+    </div>
+  </div>
+{{- end -}}

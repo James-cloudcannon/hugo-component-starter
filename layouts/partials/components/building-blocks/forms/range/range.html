@@ -1,0 +1,45 @@
+{{- $label := .label -}}
+{{- $min := .min | default 0 -}}
+{{- $max := .max | default 100 -}}
+{{- $step := .step | default 1 -}}
+{{- $required := .required | default false -}}
+{{- $showValue := true -}}
+{{- if isset . "showValue" -}}
+  {{- $showValue = .showValue -}}
+{{- end -}}
+{{- $fieldId := .id | default (printf "range-%d" now.UnixNano) -}}
+{{- $defaultValue := $min -}}
+{{- if and (isset . "value") (ne .value nil) -}}
+  {{- $defaultValue = .value -}}
+{{- end -}}
+{{- $span := sub (float $max) (float $min) -}}
+{{- $initialPct := 0.0 -}}
+{{- if ne $span 0.0 -}}
+  {{- $initialPct = mul (div (sub (float $defaultValue) (float $min)) $span) 100 -}}
+{{- end -}}
+{{- $isEditable := or .useDefaultEditableBinding (isset . "data-prop") -}}
+{{- $dataProp := index . "data-prop" | default "label" -}}
+{{- $editableAttrs := "" -}}
+{{- if $isEditable -}}
+  {{- $editableAttrs = printf ` data-editable="text" data-prop="%s"` $dataProp -}}
+{{- end -}}
+<div class="range{{ with .class }} {{ . }}{{ end }}" data-init="range">
+  {{- if $label }}
+    <div class="range-header">
+      <label for="{{ $fieldId }}" class="label"{{ $editableAttrs | safeHTMLAttr }}>
+        {{ $label }}
+        {{- if $required }}
+        <span class="range-required" aria-label="required">*</span>
+        {{- end }}
+      </label>
+      {{- if $showValue }}
+      <output class="range-value" for="{{ $fieldId }}">{{ $defaultValue }}</output>
+      {{- end }}
+    </div>
+  {{- end }}
+  <input type="range"{{ with .name }} name="{{ . }}"{{ end }} id="{{ $fieldId }}" min="{{ $min }}" max="{{ $max }}" step="{{ $step }}" value="{{ $defaultValue }}"{{ if $required }} required aria-required="true"{{ end }} class="range-input" style="--range-pct: {{ $initialPct }}%" />
+  <div class="range-bounds" aria-hidden="true">
+    <span>{{ $min }}</span>
+    <span>{{ $max }}</span>
+  </div>
+</div>

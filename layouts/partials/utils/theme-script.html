@@ -1,0 +1,11 @@
+<script>
+  (() => {
+    const stored = localStorage.getItem("theme");
+    const preferred = window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+    const theme = stored || preferred;
+    document.documentElement.setAttribute("data-theme", theme);
+    if (stored) {
+      document.documentElement.setAttribute("data-theme-toggled", "");
+    }
+  })();
+</script>

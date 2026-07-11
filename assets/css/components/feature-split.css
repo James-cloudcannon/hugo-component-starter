@@ -1,0 +1,5 @@
+  @layer page-sections {
+    .feature-split-layout {
+      container-type: inline-size;
+    }
+  }

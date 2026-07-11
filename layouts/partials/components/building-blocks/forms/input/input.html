@@ -1,0 +1,31 @@
+{{- $label := .label -}}
+{{- $type := .type | default "text" -}}
+{{- $required := .required | default false -}}
+{{- $iconColor := .iconColor | default "default" -}}
+{{- $iconPosition := .iconPosition | default "before" -}}
+{{- $fieldId := .id | default (printf "input-%d" now.UnixNano) -}}
+{{- $hasIcon := ne (trim (.iconName | default "") " ") "" -}}
+{{- $isEditable := or .useDefaultEditableBinding (isset . "data-prop") -}}
+{{- $dataProp := index . "data-prop" | default "label" -}}
+{{- $editableAttrs := "" -}}
+{{- if $isEditable -}}
+  {{- $editableAttrs = printf ` data-editable="text" data-prop="%s"` $dataProp -}}
+{{- end -}}
+<div class="input{{ with .class }} {{ . }}{{ end }}">
+  {{- if $label }}
+    <label for="{{ $fieldId }}" class="label"{{ $editableAttrs | safeHTMLAttr }}>
+      {{ $label }}
+      {{- if $required }}
+      <span class="input-required" aria-label="required">*</span>
+      {{- end }}
+    </label>
+  {{- end }}
+  {{- if $hasIcon }}
+    <span class="field-shell{{ if eq $iconPosition "after" }} icon-after{{ end }}">
+      {{ partial "components/building-blocks/core-elements/icon/icon.html" (dict "name" .iconName "color" $iconColor "size" "none" "class" "input-icon") }}
+      <input type="{{ $type }}"{{ with .name }} name="{{ . }}"{{ end }} id="{{ $fieldId }}"{{ with .placeholder }} placeholder="{{ . }}"{{ end }}{{ if $required }} required aria-required="true"{{ end }}{{ with .value }} value="{{ . }}"{{ end }} class="field" />
+    </span>
+  {{- else }}
+    <input type="{{ $type }}"{{ with .name }} name="{{ . }}"{{ end }} id="{{ $fieldId }}"{{ with .placeholder }} placeholder="{{ . }}"{{ end }}{{ if $required }} required aria-required="true"{{ end }}{{ with .value }} value="{{ . }}"{{ end }} class="field" />
+  {{- end }}
+</div>

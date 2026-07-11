@@ -1,0 +1,14 @@
+{{- $items := .items | default slice -}}
+{{- $hasItems := gt (len $items) 0 -}}
+{{- if or ._component $hasItems -}}
+  {{- $alignmentHorizontal := .alignmentHorizontal | default "start" -}}
+  {{- $isEditable := or .useDefaultEditableBinding (isset . "data-children-prop") -}}
+  {{- $childrenProp := index . "data-children-prop" | default "items" -}}
+  <div class="definition-list{{ with .class }} {{ . }}{{ end }}">
+    <dl class="alignment-{{ $alignmentHorizontal }}"{{ if $isEditable }} data-editable="array" data-prop="{{ $childrenProp }}"{{ end }}>
+      {{- range $item := $items }}
+        {{ partial "components/building-blocks/core-elements/definition-list/definition-list-item.html" (merge (dict "data-id" "building-blocks/core-elements/definition-list/definition-list-item" "data-editable" "array-item" "useDefaultEditableBinding" $isEditable) $item) }}
+      {{- end }}
+    </dl>
+  </div>
+{{- end -}}

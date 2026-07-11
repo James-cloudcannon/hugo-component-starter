@@ -1,0 +1,108 @@
+  @layer components {
+    .carousel {
+      margin-top: var(--spacing-lg);
+      width: 100%;
+
+      > .carousel-inner {
+        position: relative;
+        --slide-width: 100%;
+        --min-slide-width: 0px;
+        --slide-gap: 0px;
+
+        > .viewport {
+          overflow: hidden;
+          position: relative;
+          width: 100%;
+        }
+
+        > .viewport > .track {
+          display: flex;
+          flex-wrap: nowrap;
+          margin-inline-start: calc(var(--slide-gap) * -1);
+
+          > .slide {
+            flex-basis: calc(max(var(--slide-width, 100%), var(--min-slide-width, 0px)));
+            flex-shrink: 0;
+            padding-inline-start: var(--slide-gap);
+            width: 100%;
+          }
+        }
+
+        > .controls-wrapper {
+          align-items: center;
+          display: flex;
+          gap: var(--spacing-md);
+          justify-content: center;
+          margin-bottom: var(--spacing-sm);
+          margin-top: var(--spacing-sm);
+
+          svg {
+            width: 18px;
+            height: 18px;
+          }
+        }
+
+        > .controls-wrapper > .prev > .button-inner,
+        > .controls-wrapper > .next > .button-inner {
+          background-color: var(--color-bg);
+          border-radius: 9999px;
+          flex-shrink: 0;
+          pointer-events: auto;
+
+          &:hover {
+            background-color: var(--color-bg-surface);
+          }
+        }
+
+        > .controls-wrapper > .indicators {
+          display: flex;
+          gap: var(--spacing-sm);
+          justify-content: center;
+        }
+
+        > .controls-wrapper > .indicators > .indicator {
+          aspect-ratio: 1/1;
+          background-color: var(--color-border);
+          border: none;
+          border-radius: var(--radius-full);
+          cursor: pointer;
+          min-height: 0;
+          min-width: 0;
+          padding: 0;
+          transition:
+            transform var(--animation-normal) ease,
+            background-color var(--animation-normal) ease;
+          width: 8px;
+
+          &[data-selected="true"] {
+            background-color: var(--color-brand-muted);
+            transform: scale(1.2);
+          }
+        }
+
+        &[data-show-indicators="false"] {
+          > .controls-wrapper > .indicators,
+          > .controls-wrapper > .carousel-fraction {
+            display: none;
+          }
+        }
+
+        > .controls-wrapper > .carousel-fraction {
+          color: var(--color-text-muted);
+          flex-shrink: 0;
+          font-size: var(--font-size-sm);
+          font-variant-numeric: tabular-nums;
+          line-height: 1.2;
+          min-width: 3ch;
+          text-align: center;
+        }
+
+        &[data-show-arrows="false"] {
+          .controls-wrapper > .prev,
+          .controls-wrapper > .next {
+            display: none !important;
+          }
+        }
+      }
+    }
+  }

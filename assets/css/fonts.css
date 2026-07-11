@@ -1,0 +1,22 @@
+@layer base {
+	@font-face {
+		font-family: "Inter Variable";
+		font-style: normal;
+		font-display: swap;
+		font-weight: 100 900;
+		src: url("/fonts/inter-latin-wght-normal.woff2") format("woff2-variations");
+	}
+
+	@font-face {
+		font-family: "Raleway Variable";
+		font-style: normal;
+		font-display: swap;
+		font-weight: 100 900;
+		src: url("/fonts/raleway-latin-wght-normal.woff2") format("woff2-variations");
+	}
+
+	:root {
+		--font-body: "Inter Variable", ui-sans-serif, system-ui, sans-serif;
+		--font-headings: "Raleway Variable", ui-sans-serif, system-ui, sans-serif;
+	}
+}

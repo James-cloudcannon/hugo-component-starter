@@ -1,0 +1,81 @@
+{{- $label := .label | default "" -}}
+{{- $type := .type | default "youtube" -}}
+{{- $videoId := .videoId | default "" -}}
+{{- $title := .title | default "" -}}
+{{- $source := .source | default "" -}}
+{{- $triggerText := .triggerText | default "" -}}
+{{- $triggerVariant := .triggerVariant | default "primary" -}}
+{{- $triggerSize := .triggerSize | default "md" -}}
+{{- $triggerIconName := .triggerIconName | default "play-circle" -}}
+{{- $size := .size | default "lg" -}}
+{{- $hasVideo := or (and (eq $type "local-source") (ne $source "")) (and (or (eq $type "youtube") (eq $type "vimeo")) (ne $videoId "")) -}}
+{{- if or ._component $hasVideo -}}
+  {{- $popoverSlug := "" -}}
+  {{- if ne (trim $label " ") "" -}}
+    {{- $popoverSlug = strings.Trim (replaceRE "[^a-z0-9]+" "-" (lower $label)) "-" -}}
+  {{- else -}}
+    {{- $n := 0 -}}
+    {{- with page -}}
+      {{- $n = .Store.Get "videoModalCount" | default 0 -}}
+      {{- .Store.Set "videoModalCount" (add $n 1) -}}
+    {{- end -}}
+    {{- $popoverSlug = printf "video-modal-%v" $n -}}
+  {{- end -}}
+  {{- $popoverId := printf "modal-%s" $popoverSlug -}}
+  {{- $hasTrigger := or (ne (trim $triggerText " ") "") (ne (trim $triggerIconName " ") "") -}}
+  {{- $localSources := slice -}}
+  {{- if and (eq $type "local-source") (ne $source "") -}}
+    {{- $ext := path.Ext $source -}}
+    {{- $base := strings.TrimSuffix $ext $source -}}
+    {{- $mimes := dict ".mp4" "video/mp4" ".webm" "video/webm" ".ogv" "video/ogg" ".ogg" "video/ogg" -}}
+    {{- range $candidate := slice $ext ".mp4" ".webm" ".ogv" ".ogg" -}}
+      {{- $candidatePath := printf "%s%s" $base $candidate -}}
+      {{- $already := false -}}
+      {{- range $localSources }}{{ if eq .src $candidatePath }}{{ $already = true }}{{ end }}{{ end -}}
+      {{- if and (not $already) (fileExists (printf "static%s" $candidatePath)) -}}
+        {{- $localSources = $localSources | append (dict "src" $candidatePath "type" (index $mimes (lower $candidate) | default "video/mp4")) -}}
+      {{- end -}}
+    {{- end -}}
+    {{- if eq (len $localSources) 0 -}}
+      {{- $localSources = slice (dict "src" $source "type" (index $mimes (lower $ext) | default "video/mp4")) -}}
+    {{- end -}}
+  {{- end -}}
+  <div class="modal video-modal{{ with .class }} {{ . }}{{ end }}" data-video-type="{{ $type }}" data-video-id="{{ $videoId }}" data-video-title="{{ $title }}"{{ with .id }} id="{{ . }}"{{ end }} data-init="video-modal">
+    {{- if $hasTrigger }}
+      {{ partial "components/building-blocks/core-elements/button/button.html" (dict
+        "text" $triggerText
+        "variant" $triggerVariant
+        "size" $triggerSize
+        "iconName" $triggerIconName
+        "link" (printf "^%s" $popoverId)
+        "class" "modal-trigger"
+      ) }}
+    {{- end }}
+    <div id="{{ $popoverId }}" popover="auto" class="modal-popover size-{{ $size }}" role="dialog"{{ if ne $label "" }} aria-label="{{ $label }}"{{ end }}>
+      <div class="modal-header no-header">
+        {{ partial "components/building-blocks/core-elements/button/button.html" (dict
+          "iconName" "x-mark"
+          "hideText" true
+          "text" "Close"
+          "variant" "ghost"
+          "size" "lg"
+          "class" "modal-close"
+          "popovertarget" $popoverId
+          "popovertargetaction" "hide"
+        ) }}
+      </div>
+      <div class="modal-body">
+        <div class="video-modal-body">
+          {{- if eq $type "local-source" -}}
+            <video preload="none" controls class="video-modal-player">
+              {{- range $localSources }}<source src="{{ .src }}" type="{{ .type }}" />{{ end -}}
+              Your browser does not support the HTML5 video element.
+            </video>
+          {{- else -}}
+            <div class="video-modal-embed"></div>
+          {{- end -}}
+        </div>
+      </div>
+    </div>
+  </div>
+{{- end -}}

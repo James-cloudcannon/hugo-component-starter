@@ -1,0 +1,82 @@
+{{- $images := .images | default slice -}}
+{{- $showArrows := true -}}
+{{- if isset . "showArrows" -}}{{- $showArrows = not (not .showArrows) -}}{{- end -}}
+{{- $loop := true -}}
+{{- if isset . "loop" -}}{{- $loop = not (not .loop) -}}{{- end -}}
+{{- $aspectRatio := .aspectRatio | default "landscape" -}}
+{{- $sizes := .sizes | default "(max-width: 1280px) 100vw, 1280px" -}}
+{{- $widths := .widths | default (slice 640 1280 2560) -}}
+{{- $label := .label | default "" -}}
+{{- if or ._component (gt (len $images) 0) -}}
+  {{- $childrenProp := "" -}}
+  {{- with index . "data-children-prop" -}}{{- $childrenProp = . -}}{{- end -}}
+  {{- if and (eq $childrenProp "") .useDefaultEditableBinding -}}{{- $childrenProp = "images" -}}{{- end -}}
+  {{- $id := .id | default "" -}}
+  {{- if and (eq $id "") (ne $label "") -}}
+    {{- $id = strings.Trim (replaceRE "[^a-z0-9]+" "-" (lower $label)) "-" -}}
+  {{- end -}}
+  <section class="image-carousel{{ with .class }} {{ . }}{{ end }}" role="region" aria-label="{{ cond (ne $label "") $label "Image carousel" }}" data-loop="{{ $loop }}"{{ with $id }} id="{{ . }}"{{ end }} data-init="image-carousel">
+    {{- if $showArrows }}
+      <div class="arrow arrow-prev">
+        {{ partial "components/building-blocks/core-elements/button/button.html" (dict
+          "iconName" "chevron-left"
+          "size" "none"
+          "variant" "ghost"
+          "hideText" true
+          "aria-label" "Previous image"
+          "class" "prev"
+          "element" "button"
+        ) }}
+      </div>
+    {{- end }}
+    <div class="carousel-content">
+      <div class="main-viewport">
+        <div class="main-track"{{ if ne $childrenProp "" }} data-editable="array" data-prop="{{ $childrenProp }}"{{ end }}>
+          {{- range $index, $img := $images }}
+            <div class="main-slide" data-editable="array-item" data-id="building-blocks/wrappers/image-carousel/image-carousel-item">
+              {{ partial "components/building-blocks/core-elements/image/image.html" (dict
+                "source" ($img.source | default "")
+                "alt" ($img.alt | default "")
+                "aspectRatio" $aspectRatio
+                "positionVertical" $img.positionVertical
+                "positionHorizontal" $img.positionHorizontal
+                "sizes" $sizes
+                "widths" $widths
+                "useDefaultEditableBinding" (ne $childrenProp "")
+                "priority" (eq $index 0)
+              ) }}
+            </div>
+          {{- end }}
+        </div>
+      </div>
+      <div class="thumbs-strip{{ with $aspectRatio }} thumbs-ratio-{{ . }}{{ end }}">
+        {{- range $index, $img := $images }}
+          <button type="button" class="thumb" aria-label="View image {{ add $index 1 }}" data-index="{{ $index }}" data-selected="{{ cond (eq $index 0) "true" "false" }}">
+            {{ partial "components/building-blocks/core-elements/image/image.html" (dict
+              "source" ($img.source | default "")
+              "alt" ($img.alt | default "")
+              "aspectRatio" $aspectRatio
+              "positionVertical" $img.positionVertical
+              "positionHorizontal" $img.positionHorizontal
+              "widths" (slice 128 256)
+              "sizes" "96px"
+            ) }}
+          </button>
+        {{- end }}
+      </div>
+    </div>
+    {{- if $showArrows }}
+      <div class="arrow arrow-next">
+        {{ partial "components/building-blocks/core-elements/button/button.html" (dict
+          "iconName" "chevron-right"
+          "size" "none"
+          "variant" "ghost"
+          "hideText" true
+          "aria-label" "Next image"
+          "class" "next"
+          "element" "button"
+        ) }}
+      </div>
+    {{- end }}
+  </section>
+{{- end -}}

@@ -1,0 +1,41 @@
+{{- $name := .name | default "" -}}
+{{- $options := .options | default slice -}}
+{{- $title := .title -}}
+{{- $required := .required | default false -}}
+{{- $iconOnly := .iconOnly | default false -}}
+{{- $multiple := .multiple | default false -}}
+{{- $keepStateOnRefresh := .keepStateOnRefresh | default false -}}
+{{- $groupId := .id | default (printf "segments-%d" now.UnixNano) -}}
+{{- $inputType := cond (eq true $multiple) "checkbox" "radio" -}}
+{{- $inputName := cond (eq true $multiple) (printf "%s[]" $name) $name -}}
+{{- $isEditable := or .useDefaultEditableBinding (isset . "data-prop") -}}
+{{- $dataProp := index . "data-prop" | default "title" -}}
+{{- $editableAttrs := "" -}}
+{{- if $isEditable -}}
+  {{- $editableAttrs = printf ` data-editable="text" data-prop="%s"` $dataProp -}}
+{{- end -}}
+<fieldset class="segments{{ with .class }} {{ . }}{{ end }}" role="{{ cond (eq true $multiple) "group" "radiogroup" }}"{{ if $title }} aria-labelledby="{{ $groupId }}-legend"{{ end }}>
+  {{- if $title }}
+    <legend id="{{ $groupId }}-legend" class="legend"{{ $editableAttrs | safeHTMLAttr }}>
+      {{ $title }}
+      {{- if $required }}
+      <span class="segments-required" aria-label="required">*</span>
+      {{- end }}
+    </legend>
+  {{- end }}
+  <div class="segments-options{{ if $iconOnly }} icon-only{{ end }}{{ if $multiple }} multiple{{ end }}" role="presentation">
+    {{- range $index, $option := $options }}
+      <label class="segments-option">
+        <input type="{{ $inputType }}" name="{{ $inputName }}"{{ if ne $option.value nil }} value="{{ $option.value }}"{{ end }}{{ if $option.checked }} checked="checked" data-checked{{ end }}{{ if and $required (eq $index 0) }} required aria-required="true"{{ end }} autocomplete="{{ cond (eq true $keepStateOnRefresh) "on" "off" }}" class="segments-field" />
+        <span class="segment" role="button" tabindex="-1"{{ if and $iconOnly $option.label }} title="{{ $option.label }}"{{ end }}>
+          {{- with $option.icon }}
+            {{ partial "components/building-blocks/core-elements/icon/icon.html" (dict "name" . "size" "none" "class" "segment-icon") }}
+          {{- end }}
+          {{- if and $option.label (not $iconOnly) }}
+          <span class="segment-label">{{ $option.label }}</span>
+          {{- end }}
+        </span>
+      </label>
+    {{- end }}
+  </div>
+</fieldset>

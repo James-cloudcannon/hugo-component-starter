@@ -1,0 +1,14 @@
+{{- $name := .name | default "" -}}
+{{- $isValidName := ne (trim $name " ") "" -}}
+{{- if or ._component $isValidName -}}
+  {{- $size := .size | default "lg" -}}
+  {{- $color := .color | default "default" -}}
+  {{- $path := printf "assets/icons/%s.svg" (trim $name " ") -}}
+  <span class="icon{{ with .class }} {{ . }}{{ end }}">
+    <span class="icon-inner size-{{ $size }} color-{{ $color }}{{ if .background }} background{{ end }}{{ with .alignmentHorizontal }} align-{{ . }}{{ end }}{{ if strings.Contains $name "social/" }} fill{{ end }}">
+      {{- if fileExists $path -}}
+        {{- replace (readFile $path) "<svg " `<svg width="1em" height="1em" ` 1 | safeHTML -}}
+      {{- end -}}
+    </span>
+  </span>
+{{- end -}}

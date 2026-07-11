@@ -1,0 +1,31 @@
+{{- $columns := .columns | default 3 -}}
+{{- $minRowHeight := 200 -}}
+{{- if isset . "minRowHeight" -}}{{- $minRowHeight = .minRowHeight -}}{{- end -}}
+{{- $gap := .gap | default "md" -}}
+{{- $label := .label | default "" -}}
+{{- $items := .items | default slice -}}
+{{- $content := .content | default "" -}}
+{{- if or ._component (gt (len $items) 0) (ne $content "") -}}
+  {{- $childrenProp := "" -}}
+  {{- with index . "data-children-prop" -}}{{- $childrenProp = . -}}{{- end -}}
+  {{- if and (eq $childrenProp "") .useDefaultEditableBinding -}}{{- $childrenProp = "items" -}}{{- end -}}
+  {{- $id := .id | default "" -}}
+  {{- if and (eq $id "") (ne $label "") -}}
+    {{- $id = strings.Trim (replaceRE "[^a-z0-9]+" "-" (lower $label)) "-" -}}
+  {{- end -}}
+  <div class="bento-box{{ with .class }} {{ . }}{{ end }}"{{ with $id }} id="{{ . }}"{{ end }}>
+    <div{{ if ne $childrenProp "" }} data-editable="array" data-prop="{{ $childrenProp }}" data-direction="row"{{ end }} class="bento-box-inner columns-{{ $columns }} gap-{{ $gap }}" {{ printf "style=%q" (printf "--min-row-height: %vpx" $minRowHeight) | safeHTMLAttr }}>
+      {{- if ne $content "" -}}
+        {{ $content | safeHTML }}
+      {{- else -}}
+        {{- range $item := $items }}
+          {{ partial "components/building-blocks/wrappers/bento-box/bento-box-item.html" (merge $item (dict
+            "data-id" "building-blocks/wrappers/bento-box/bento-box-item"
+            "data-editable" "array-item"
+            "useDefaultEditableBinding" (ne $childrenProp "")
+          )) }}
+        {{- end }}
+      {{- end -}}
+    </div>
+  </div>
+{{- end -}}

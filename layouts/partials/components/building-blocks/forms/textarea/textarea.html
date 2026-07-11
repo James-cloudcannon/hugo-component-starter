@@ -1,0 +1,20 @@
+{{- $label := .label -}}
+{{- $required := .required | default false -}}
+{{- $fieldId := .id | default (printf "textarea-%d" now.UnixNano) -}}
+{{- $isEditable := or .useDefaultEditableBinding (isset . "data-prop") -}}
+{{- $dataProp := index . "data-prop" | default "label" -}}
+{{- $editableAttrs := "" -}}
+{{- if $isEditable -}}
+  {{- $editableAttrs = printf ` data-editable="text" data-prop="%s"` $dataProp -}}
+{{- end -}}
+<div class="textarea{{ with .class }} {{ . }}{{ end }}">
+  {{- if $label }}
+    <label for="{{ $fieldId }}" class="label"{{ $editableAttrs | safeHTMLAttr }}>
+      {{ $label }}
+      {{- if $required }}
+      <span class="textarea-required" aria-label="required">*</span>
+      {{- end }}
+    </label>
+  {{- end }}
+  <textarea{{ with .name }} name="{{ . }}"{{ end }} id="{{ $fieldId }}"{{ with .placeholder }} placeholder="{{ . }}"{{ end }}{{ if $required }} required aria-required="true"{{ end }} class="field">{{ .value }}</textarea>
+</div>

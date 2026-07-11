@@ -1,0 +1,21 @@
+{{ define "main" }}
+  {{- $paginator := .Paginator -}}
+  {{- $disablePagefind := gt $paginator.PageNumber 1 -}}
+  <main{{ if $disablePagefind }} data-pagefind-ignore="all"{{ end }}>
+    {{ partial "utils/page-sections.html" (dict "page" .) }}
+    <div{{ if $disablePagefind }} data-pagefind-ignore{{ else }} data-pagefind-body{{ end }}>
+      {{ $grid := partial "utils/blog-post-listing-grid.html" (dict
+        "paginator" $paginator
+        "emptyMessage" "No blog posts yet. Check back soon!"
+      ) }}
+      {{ partial "components/page-sections/builders/custom-section/custom-section.html" (dict
+        "maxContentWidth" "2xl"
+        "paddingHorizontal" "lg"
+        "paddingVertical" "none"
+        "colorScheme" "inherit"
+        "backgroundColor" "base"
+        "content" $grid
+      ) }}
+    </div>
+  </main>
+{{ end }}

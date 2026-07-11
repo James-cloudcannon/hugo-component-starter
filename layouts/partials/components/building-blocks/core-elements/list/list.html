@@ -1,0 +1,21 @@
+{{- $items := .items | default slice -}}
+{{- $hasItems := gt (len $items) 0 -}}
+{{- if or ._component $hasItems -}}
+  {{- $direction := .direction | default "vertical" -}}
+  {{- $alignmentHorizontal := .alignmentHorizontal | default "start" -}}
+  {{- $size := .size | default "md" -}}
+  {{- $listType := .listType | default "icon" -}}
+  {{- $listTag := cond (eq $listType "numbered") "ol" "ul" -}}
+  {{- $showIcons := eq $listType "icon" -}}
+  {{- $isEditable := or .useDefaultEditableBinding (isset . "data-children-prop") -}}
+  {{- $childrenProp := index . "data-children-prop" | default "items" -}}
+  {{- $arrayAttrs := "" -}}
+  {{- if $isEditable }}{{ $arrayAttrs = printf ` data-editable="array" data-prop="%s"` $childrenProp }}{{ end -}}
+  <div class="list{{ with .class }} {{ . }}{{ end }}">
+    {{ printf `<%s role="list" class="size-%s direction-%s alignment-%s type-%s"%s>` $listTag $size $direction $alignmentHorizontal $listType $arrayAttrs | safeHTML }}
+      {{- range $item := $items }}
+        {{ partial "components/building-blocks/core-elements/list/list-item.html" (merge (dict "data-id" "building-blocks/core-elements/list/list-item" "data-editable" "array-item" "useDefaultEditableBinding" $isEditable "showIcon" $showIcons) $item) }}
+      {{- end }}
+    {{ printf "</%s>" $listTag | safeHTML }}
+  </div>
+{{- end -}}

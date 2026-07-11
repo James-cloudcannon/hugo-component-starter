@@ -1,0 +1,53 @@
+{{- $eyebrow := .eyebrow | default "" -}}
+{{- $title := .title | default "" -}}
+{{- $description := .description | default "" -}}
+{{- $imageSource := .imageSource | default "" -}}
+{{- $imageAlt := .imageAlt | default "" -}}
+{{- $cardClass := "feature-slider-item" -}}
+{{- with .class }}{{ $cardClass = printf "feature-slider-item %s" . }}{{ end -}}
+{{- $firstParts := slice
+  (partial "components/building-blocks/core-elements/simple-text/simple-text.html" (dict
+    "class" "eyebrow"
+    "data-prop" "eyebrow"
+    "text" $eyebrow
+  ))
+  (partial "components/building-blocks/core-elements/heading/heading.html" (dict
+    "level" "h2"
+    "size" "lg"
+    "style" "margin-top: 0;"
+    "data-prop" "title"
+    "text" $title
+  ))
+  (partial "components/building-blocks/core-elements/text/text.html" (dict
+    "data-prop" "description"
+    "text" $description
+  ))
+-}}
+{{- $imageHtml := partial "components/building-blocks/core-elements/image/image.html" (dict
+  "source" $imageSource
+  "alt" (cond (ne $imageAlt "") $imageAlt $title)
+  "rounded" true
+  "aspectRatio" "portrait"
+  "priority" true
+  "data-prop-src" "imageSource"
+  "data-prop-alt" "imageAlt"
+) -}}
+{{- $splitHtml := partial "components/building-blocks/wrappers/split/split.html" (dict
+  "distributionMode" "two-thirds-third"
+  "minSplitWidth" 600
+  "alignmentVertical" "center"
+  "firstColumnContent" (printf "%s" (delimit $firstParts ""))
+  "secondColumnContent" (printf "%s" $imageHtml)
+) -}}
+{{- $cardHtml := partial "components/building-blocks/wrappers/card/card.html" (dict
+  "class" $cardClass
+  "paddingHorizontal" "xs"
+  "paddingVertical" "none"
+  "content" (printf "%s" $splitHtml)
+) -}}
+{{ partial "components/building-blocks/wrappers/carousel/carousel-slide.html" (dict
+  "content" (printf "%s" $cardHtml)
+  "data-editable" (index . "data-editable")
+  "data-id" (index . "data-id")
+  "aria-label" (index . "aria-label")
+) }}

@@ -1,0 +1,12 @@
+{{- $text := .text | default "" -}}
+{{- $hasText := ne (trim $text " ") "" -}}
+{{- if or ._component $hasText -}}
+  {{- $alignmentHorizontal := .alignmentHorizontal | default "start" -}}
+  {{- $isEditable := or .useDefaultEditableBinding (isset . "data-prop") -}}
+  {{- $dataProp := index . "data-prop" | default "text" -}}
+  <div class="text{{ with .class }} {{ . }}{{ end }}">
+    <div class="text-inner{{ with .size }} size-{{ . }}{{ end }} align-{{ $alignmentHorizontal }}"{{ if $isEditable }} data-editable="text" data-prop="{{ $dataProp }}"{{ end }}>
+      {{- with $text }}{{ . | markdownify }}{{ end -}}
+    </div>
+  </div>
+{{- end -}}

@@ -1,0 +1,40 @@
+  @layer components {
+    .definition-list {
+      margin-top: var(--spacing-lg);
+
+      > dl {
+        display: grid;
+        gap: var(--spacing-em-sm) var(--spacing-em-md);
+        grid-template-columns: auto 1fr;
+        margin: 0;
+
+        &.alignment-center {
+          align-items: center;
+          grid-template-columns: 1fr 1fr;
+          justify-content: center;
+
+          > .definition-list-item > .title {
+            text-align: end;
+          }
+        }
+
+        &.alignment-end {
+          align-items: end;
+          grid-template-columns: auto auto;
+          justify-content: end;
+
+          > .definition-list-item > .title {
+            text-align: start;
+          }
+
+          > .definition-list-item > .content {
+            text-align: end;
+          }
+        }
+
+        > .definition-list-item > .content {
+          margin: 0;
+        }
+      }
+    }
+  }

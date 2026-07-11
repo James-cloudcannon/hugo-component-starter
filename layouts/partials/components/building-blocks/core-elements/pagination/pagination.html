@@ -1,0 +1,90 @@
+{{- $paginator := .paginator -}}
+{{- $currentPage := 0 -}}
+{{- $totalPages := 0 -}}
+{{- if $paginator -}}
+  {{- $currentPage = $paginator.PageNumber -}}
+  {{- $totalPages = $paginator.TotalPages -}}
+{{- else -}}
+  {{- $currentPage = int (.currentPage | default 0) -}}
+  {{- $totalPages = int (.totalPages | default 0) -}}
+{{- end -}}
+{{- if gt $totalPages 1 -}}
+  {{- $showArrows := .showArrows | default false -}}
+  {{- $prevUrl := .prevUrl | default "" -}}
+  {{- $nextUrl := .nextUrl | default "" -}}
+  {{- $pageUrls := dict -}}
+  {{- if $paginator -}}
+    {{- range $paginator.Pagers -}}
+      {{- $pageUrls = merge $pageUrls (dict (printf "%d" .PageNumber) .URL) -}}
+    {{- end -}}
+  {{- else -}}
+    {{- $firstUrl := .firstUrl | default "" -}}
+    {{- $currentUrl := .currentUrl | default "" -}}
+    {{- range $n := seq 1 $totalPages -}}
+      {{- $url := "" -}}
+      {{- if eq $n 1 -}}
+        {{- $url = $firstUrl -}}
+        {{- if not $url }}{{ $url = replaceRE `/\d+/?$` "" $currentUrl }}{{ end -}}
+        {{- if not $url }}{{ $url = "/blog" }}{{ end -}}
+      {{- else if $firstUrl -}}
+        {{- $url = printf "%s/%d" (strings.TrimSuffix "/" $firstUrl) $n -}}
+      {{- else if $currentUrl -}}
+        {{- $url = printf "%s/%d" (strings.TrimSuffix "/" (replaceRE `/\d+/?$` "" $currentUrl)) $n -}}
+      {{- else -}}
+        {{- $url = printf "/blog/%d" $n -}}
+      {{- end -}}
+      {{- $pageUrls = merge $pageUrls (dict (printf "%d" $n) $url) -}}
+    {{- end -}}
+  {{- end -}}
+  {{- $maxVisiblePages := 5 -}}
+  {{- $lastPage := sub $totalPages 1 -}}
+  {{- $maxVisible := sub $maxVisiblePages 1 -}}
+  {{- $startPage := sub $currentPage 2 -}}
+  {{- if lt $startPage 0 }}{{ $startPage = 0 }}{{ end -}}
+  {{- $endPage := add $startPage $maxVisible -}}
+  {{- if gt $endPage $lastPage }}{{ $endPage = $lastPage }}{{ end -}}
+  {{- if and (eq $endPage $lastPage) (gt $startPage 0) -}}
+    {{- $startPage = sub $lastPage $maxVisible -}}
+    {{- if lt $startPage 0 }}{{ $startPage = 0 }}{{ end -}}
+  {{- end -}}
+  {{- $showFirst := gt $startPage 0 -}}
+  {{- $showLast := lt $endPage $lastPage -}}
+  {{- $visibleRange := add (sub $endPage $startPage) 1 -}}
+  {{- $totalVisible := add $visibleRange (add (cond $showFirst 1 0) (cond $showLast 1 0)) -}}
+  {{- if gt $totalVisible $maxVisiblePages -}}
+    {{- $excess := sub $totalVisible $maxVisiblePages -}}
+    {{- if or $showFirst $showLast -}}
+      {{- $endPage = sub $endPage $excess -}}
+      {{- if lt $endPage $startPage }}{{ $endPage = $startPage }}{{ end -}}
+    {{- end -}}
+  {{- end -}}
+  <nav class="pagination{{ with .class }} {{ . }}{{ end }}"{{ with .style }} style="{{ . | safeCSS }}"{{ end }} aria-label="Pagination Navigation">
+    {{- if and $showArrows (gt $currentPage 1) -}}
+      {{- $href := $prevUrl -}}
+      {{- if not $href }}{{ $href = index $pageUrls (printf "%d" (sub $currentPage 1)) }}{{ end -}}
+      <a href="{{ $href }}" class="pagination-arrow pagination-prev" aria-label="Go to previous page">
+        {{- partial "components/building-blocks/core-elements/icon/icon.html" (dict "name" "chevron-left" "size" "sm") -}}
+      </a>
+    {{- end -}}
+    {{- if gt $startPage 0 }}<a href="{{ index $pageUrls "1" }}">1</a>{{ end -}}
+    {{- if gt $startPage 1 }}<span aria-hidden="true">…</span>{{ end -}}
+    {{- range $i := seq 0 (sub $endPage $startPage) -}}
+      {{- $pageNum := add $startPage (add $i 1) -}}
+      {{- if eq $pageNum $currentPage -}}
+        <span class="current" aria-current="page" aria-label="Page {{ $pageNum }}, current page">{{ $pageNum }}</span>
+      {{- else -}}
+        <a href="{{ index $pageUrls (printf "%d" $pageNum) }}" aria-label="Go to page {{ $pageNum }}">{{ $pageNum }}</a>
+      {{- end -}}
+    {{- end -}}
+    {{- if lt $endPage $lastPage -}}
+      <span aria-hidden="true">…</span><a href="{{ index $pageUrls (printf "%d" $totalPages) }}">{{ $totalPages }}</a>
+    {{- end -}}
+    {{- if and $showArrows (lt $currentPage $totalPages) -}}
+      {{- $href := $nextUrl -}}
+      {{- if not $href }}{{ $href = index $pageUrls (printf "%d" (add $currentPage 1)) }}{{ end -}}
+      <a href="{{ $href }}" class="pagination-arrow pagination-next" aria-label="Go to next page">
+        {{- partial "components/building-blocks/core-elements/icon/icon.html" (dict "name" "chevron-right" "size" "sm") -}}
+      </a>
+    {{- end -}}
+  </nav>
+{{- end -}}

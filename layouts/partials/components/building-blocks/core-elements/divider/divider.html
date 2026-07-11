@@ -1,0 +1,6 @@
+{{- $paddingVertical := .paddingVertical | default "md" -}}
+<div class="divider{{ with .class }} {{ . }}{{ end }}" aria-hidden="true">
+  <div class="divider-inner padding-y-{{ $paddingVertical }}">
+    <hr class="rule" />
+  </div>
+</div>

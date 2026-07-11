@@ -1,0 +1,14 @@
+{{- $contentSections := .contentSections | default slice -}}
+{{- $content := .content | default "" -}}
+{{- $childrenProp := "" -}}
+{{- with index . "data-children-prop" -}}{{- $childrenProp = . -}}{{- end -}}
+{{- if and (eq $childrenProp "") .useDefaultEditableBinding -}}{{- $childrenProp = "contentSections" -}}{{- end -}}
+<div class="slide{{ with .class }} {{ . }}{{ end }}" role="group"{{ with index . "data-editable" }} data-editable="{{ . }}"{{ end }}{{ with index . "data-id" }} data-id="{{ . }}"{{ end }}{{ with index . "aria-label" }} aria-label="{{ . }}"{{ end }}>
+  <div class="slide__content"{{ if ne $childrenProp "" }} data-editable="array" data-prop="{{ $childrenProp }}"{{ end }}>
+    {{- if ne $content "" -}}
+      {{ $content | safeHTML }}
+    {{- else -}}
+      {{ partial "utils/render-blocks.html" $contentSections }}
+    {{- end -}}
+  </div>
+</div>

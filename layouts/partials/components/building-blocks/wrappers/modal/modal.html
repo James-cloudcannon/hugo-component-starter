@@ -1,0 +1,52 @@
+{{- $contentSections := .contentSections | default slice -}}
+{{- if or ._component (gt (len $contentSections) 0) -}}
+  {{- $label := .label | default "" -}}
+  {{- $heading := .heading | default "" -}}
+  {{- $triggerText := .triggerText | default "" -}}
+  {{- $triggerVariant := .triggerVariant | default "primary" -}}
+  {{- $triggerSize := .triggerSize | default "md" -}}
+  {{- $triggerIconName := .triggerIconName | default "" -}}
+  {{- $size := .size | default "md" -}}
+  {{- $uid := substr (md5 (printf "%v" .)) 0 8 -}}
+  {{- $generatedLabel := $label | default ($heading | default (printf "Modal-%s" $uid)) -}}
+  {{- $popoverId := printf "modal-%s" (trim (replaceRE "[^a-z0-9]+" "-" (lower $generatedLabel)) "-") -}}
+  {{- $useDefault := eq true (.useDefaultEditableBinding | default false) -}}
+  {{- $effectiveChildrenProp := index . "data-children-prop" | default (cond $useDefault "contentSections" "") -}}
+  {{- $hasHeading := ne (trim $heading " ") "" -}}
+  {{- $hasTrigger := or (ne (trim $triggerText " ") "") (ne (trim $triggerIconName " ") "") -}}
+  <div class="modal{{ with .class }} {{ . }}{{ end }}" data-init="modal">
+    {{- if and $hasTrigger (templates.Exists "partials/components/building-blocks/core-elements/button/button.html") }}
+      {{ partial "components/building-blocks/core-elements/button/button.html" (dict
+        "text" $triggerText
+        "variant" $triggerVariant
+        "size" $triggerSize
+        "iconName" $triggerIconName
+        "link" (printf "^%s" $popoverId)
+        "class" "modal-trigger"
+      ) }}
+    {{- end }}
+
+    <div id="{{ $popoverId }}" popover="auto" class="modal-popover size-{{ $size }}" role="dialog"{{ if $hasHeading }} aria-labelledby="{{ $popoverId }}-header"{{ else }}{{ with $label }} aria-label="{{ . }}"{{ end }}{{ end }}>
+      <div class="modal-header {{ cond $hasHeading "has-header" "no-header" }}">
+        {{- if $hasHeading }}
+          <h2 id="{{ $popoverId }}-header" class="modal-title"{{ if $useDefault }} data-editable="text" data-prop="heading"{{ end }}>{{ $heading }}</h2>
+        {{- end }}
+        {{ if templates.Exists "partials/components/building-blocks/core-elements/button/button.html" }}
+        {{ partial "components/building-blocks/core-elements/button/button.html" (dict
+          "iconName" "x-mark"
+          "hideText" true
+          "text" "Close"
+          "variant" "ghost"
+          "size" "lg"
+          "class" "modal-close"
+          "popovertarget" $popoverId
+          "popovertargetaction" "hide"
+        ) }}
+        {{ end }}
+      </div>
+      <div class="modal-body"{{ if ne $effectiveChildrenProp "" }} data-editable="array" data-prop="{{ $effectiveChildrenProp }}"{{ end }}>
+        {{ with .contentSections }}{{ partial "utils/render-blocks.html" . }}{{ end }}
+      </div>
+    </div>
+  </div>
+{{- end -}}

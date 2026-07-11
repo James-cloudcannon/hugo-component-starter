@@ -1,0 +1,34 @@
+{{- $name := .name | default "" -}}
+{{- $options := .options | default slice -}}
+{{- $title := .title -}}
+{{- $orientation := .orientation | default "vertical" -}}
+{{- $required := .required | default false -}}
+{{- $multiple := .multiple | default false -}}
+{{- $inputType := cond (eq true $multiple) "checkbox" "radio" -}}
+{{- $inputName := cond (eq true $multiple) (printf "%s[]" $name) $name -}}
+{{- $isEditable := or .useDefaultEditableBinding (isset . "data-prop") -}}
+{{- $dataProp := index . "data-prop" | default "title" -}}
+{{- $editableAttrs := "" -}}
+{{- if $isEditable -}}
+  {{- $editableAttrs = printf ` data-editable="text" data-prop="%s"` $dataProp -}}
+{{- end -}}
+<div class="choice-group{{ with .class }} {{ . }}{{ end }}">
+  <fieldset class="choice-group-fieldset" role="{{ cond (eq true $multiple) "group" "radiogroup" }}">
+    {{- if $title }}
+      <legend class="legend"{{ $editableAttrs | safeHTMLAttr }}>
+        {{ $title }}
+        {{- if $required }}
+        <span class="choice-group-required" aria-label="required">*</span>
+        {{- end }}
+      </legend>
+    {{- end }}
+    <div class="choice-group-options orientation-{{ $orientation }}{{ if $multiple }} multiple{{ end }}">
+      {{- range $index, $option := $options }}
+        <label class="choice-group-option">
+          <input type="{{ $inputType }}" name="{{ $inputName }}"{{ if ne $option.value nil }} value="{{ $option.value }}"{{ end }}{{ if $option.checked }} checked{{ end }}{{ if and $required (eq $index 0) }} required aria-required="true"{{ end }} class="choice-group-field" />
+          <span class="choice-group-label-text">{{ $option.label }}</span>
+        </label>
+      {{- end }}
+    </div>
+  </fieldset>
+</div>

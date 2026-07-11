@@ -1,0 +1,29 @@
+  @layer components {
+    .video-modal .modal-popover {
+      overflow: hidden;
+      width: min(90vw, (85vh - 3rem) * 16 / 9);
+    }
+
+    .video-modal-body {
+      aspect-ratio: 16 / 9;
+      line-height: 0;
+
+      > .video-modal-player,
+      > .video-modal-embed {
+        height: 100%;
+        width: 100%;
+      }
+
+      > .video-modal-player {
+        display: block;
+        object-fit: contain;
+        background-color: black;
+      }
+
+      > .video-modal-embed > iframe {
+        border: 0;
+        height: 100%;
+        width: 100%;
+      }
+    }
+  }

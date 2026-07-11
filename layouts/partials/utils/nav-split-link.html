@@ -1,0 +1,9 @@
+{{- $path := "" -}}
+{{- with .path -}}{{- $path = trim (printf "%v" .) " " -}}{{- end -}}
+{{- $result := false -}}
+{{- if and (ne $path "") (ne $path "#") -}}
+  {{- range slice "/" "http://" "https://" "mailto:" "tel:" -}}
+    {{- if hasPrefix $path . -}}{{- $result = true -}}{{- end -}}
+  {{- end -}}
+{{- end -}}
+{{- return $result -}}

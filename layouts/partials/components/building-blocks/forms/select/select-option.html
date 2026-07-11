@@ -1,0 +1,5 @@
+{{- $value := .value | default "" -}}
+{{- $label := .label | default "" -}}
+{{- $selected := .selected | default false -}}
+{{- $disabled := .disabled | default false -}}
+<option value="{{ $value }}"{{ if $selected }} selected{{ end }}{{ if $disabled }} disabled{{ end }}>{{ $label }}</option>

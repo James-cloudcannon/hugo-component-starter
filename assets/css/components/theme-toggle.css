@@ -1,0 +1,46 @@
+  @layer components {
+    .theme-toggle {
+      align-items: center;
+      background: transparent;
+      border: none;
+      border-radius: var(--radius-xs);
+      color: var(--color-text-strong);
+      cursor: pointer;
+      display: inline-flex;
+      flex-shrink: 0;
+      font-size: var(--font-size-xl);
+      justify-content: center;
+      line-height: 0;
+      padding: var(--spacing-em-xs);
+      transition-duration: var(--animation-normal);
+      transition-property: background-color, color;
+      transition-timing-function: ease-in-out;
+
+      &:hover {
+        background-color: var(--color-state-hover);
+      }
+
+      &:focus-visible {
+        box-shadow: 0 0 2px 2px var(--color-focus-ring) inset;
+        outline: none;
+      }
+
+      svg {
+        height: 1em;
+        width: 1em;
+      }
+    }
+
+    .theme-toggle-icon {
+      display: none;
+      line-height: 0;
+    }
+
+    [data-theme="light"] .theme-toggle-moon {
+      display: block;
+    }
+
+    [data-theme="dark"] .theme-toggle-sun {
+      display: block;
+    }
+  }

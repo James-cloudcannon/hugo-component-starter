@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    {{ partial "utils/head-styles.html" . }}
+    {{ if site.Data.mainNav.themeToggle }}{{ partial "utils/theme-script.html" . }}{{ end }}
+    {{ partial "utils/seo-head.html" . }}
+    {{ partial "utils/structured-data.html" . }}
+    <link rel="sitemap" href="/sitemap.xml" />
+    <script>
+      if (window.inEditorMode) {
+        import("/_cloudcannon/live-editing.js");
+        import("/_cloudcannon/editor-live-sync.js");
+      }
+    </script>
+  </head>
+  <body>
+    {{ if templates.Exists "partials/components/navigation/main-nav/main-nav.html" }}
+      {{ partial "components/navigation/main-nav/main-nav.html" site.Data.mainNav }}
+    {{ end }}
+    {{ block "main" . }}{{ end }}
+    {{ if templates.Exists "partials/components/navigation/footer/footer.html" }}
+      {{ partial "components/navigation/footer/footer.html" site.Data.footer }}
+    {{ end }}
+    {{ $js := resources.Get "js/main.js" | js.Build (dict "minify" true "target" "es2022") | resources.Fingerprint }}
+    <script src="{{ $js.RelPermalink }}" defer></script>
+  </body>
+</html>

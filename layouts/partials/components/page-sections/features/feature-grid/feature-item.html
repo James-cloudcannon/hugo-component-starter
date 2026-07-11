@@ -1,0 +1,47 @@
+{{- $title := .title | default "" -}}
+{{- $description := .description | default "" -}}
+{{- $iconName := .iconName | default "" -}}
+{{- $iconColor := .iconColor | default "default" -}}
+{{- $iconBackground := true -}}
+{{- if isset . "iconBackground" -}}{{- $iconBackground = eq true .iconBackground -}}{{- end -}}
+{{- $cardClass := "feature-item" -}}
+{{- with .class }}{{ $cardClass = printf "feature-item %s" . }}{{ end -}}
+{{- $cardParts := slice
+  (partial "components/building-blocks/core-elements/icon/icon.html" (dict
+    "class" "feature-icon"
+    "name" $iconName
+    "size" "lg"
+    "color" $iconColor
+    "background" $iconBackground
+    "alignmentHorizontal" "start"
+  ))
+  (partial "components/building-blocks/core-elements/heading/heading.html" (dict
+    "class" "feature-title"
+    "level" "h3"
+    "size" "md"
+    "alignmentHorizontal" "start"
+    "data-prop" "title"
+    "text" $title
+  ))
+  (partial "components/building-blocks/core-elements/text/text.html" (dict
+    "class" "feature-description"
+    "alignmentHorizontal" "start"
+    "data-prop" "description"
+    "text" $description
+  ))
+-}}
+{{- $cardHtml := partial "components/building-blocks/wrappers/card/card.html" (dict
+  "class" $cardClass
+  "paddingHorizontal" "lg"
+  "paddingVertical" "lg"
+  "rounded" true
+  "border" true
+  "backgroundColor" "base"
+  "content" (printf "%s" (delimit $cardParts ""))
+) -}}
+{{ partial "components/building-blocks/wrappers/grid/grid-item.html" (dict
+  "class" "feature-grid-item"
+  "data-editable" (index . "data-editable")
+  "data-id" (index . "data-id")
+  "content" (printf "%s" $cardHtml)
+) }}

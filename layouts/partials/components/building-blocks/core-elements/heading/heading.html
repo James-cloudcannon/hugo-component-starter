@@ -1,0 +1,29 @@
+{{- $text := .text | default "" -}}
+{{- $hasText := ne (trim $text " ") "" -}}
+{{- if or ._component $hasText -}}
+  {{- $level := .level | default "h2" -}}
+  {{- $alignmentHorizontal := .alignmentHorizontal | default "start" -}}
+  {{- $iconName := .iconName | default "" -}}
+  {{- $iconColor := .iconColor | default "default" -}}
+  {{- $iconPosition := .iconPosition | default "before" -}}
+  {{- $isEditable := or .useDefaultEditableBinding (isset . "data-prop") -}}
+  {{- $dataProp := index . "data-prop" | default "text" -}}
+  {{- $markdownText := "" -}}
+  {{- if $text }}{{ $markdownText = replace ($text | markdownify) "\n" "<br />" }}{{ end -}}
+  {{- $rootClass := "heading" -}}
+  {{- with .class }}{{ $rootClass = printf "%s %s" $rootClass . }}{{ end -}}
+  {{- $rootOpenTag := printf `<%s class="%s"` $level $rootClass -}}
+  {{- with .style }}{{ $rootOpenTag = printf `%s style=%q` $rootOpenTag . }}{{ end -}}
+  {{- range $key, $value := (.attrs | default dict) }}{{ $rootOpenTag = printf `%s %s=%q` $rootOpenTag $key $value }}{{ end -}}
+  {{- printf `%s>` $rootOpenTag | safeHTML }}
+    <span class="heading-inner{{ with .size }} size-{{ . }}{{ end }} align-{{ $alignmentHorizontal }}">
+      {{- if eq $iconPosition "before" -}}
+        {{ partial "components/building-blocks/core-elements/icon/icon.html" (dict "name" $iconName "color" $iconColor "size" "none" "class" "heading-icon") }}
+      {{- end -}}
+      <span class="heading-text"{{ if $isEditable }} data-editable="text" data-prop="{{ $dataProp }}"{{ end }}>{{ $markdownText | safeHTML }}</span>
+      {{- if eq $iconPosition "after" -}}
+        {{ partial "components/building-blocks/core-elements/icon/icon.html" (dict "name" $iconName "color" $iconColor "size" "none" "class" "heading-icon heading-icon-after") }}
+      {{- end -}}
+    </span>
+  {{ printf "</%s>" $level | safeHTML -}}
+{{- end -}}

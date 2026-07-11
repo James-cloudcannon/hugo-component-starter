@@ -1,0 +1,10 @@
+{{- $source := trim . " " -}}
+{{- $result := $source -}}
+{{- if and (hasPrefix $source "/assets/") (not (strings.HasSuffix (lower $source) ".svg")) (not site.Params.ENV_CLIENT) -}}
+  {{- with resources.Get (strings.TrimPrefix "/assets/" $source) -}}
+    {{- $result = (.Fit "1920x1080").RelPermalink -}}
+  {{- end -}}
+{{- else if hasPrefix $source "/assets/" -}}
+  {{- $result = partial "utils/image-src.html" $source -}}
+{{- end -}}
+{{- return $result -}}

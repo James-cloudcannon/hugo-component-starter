@@ -1,0 +1,11 @@
+{{- $seo := site.Data.seo -}}
+<script type="application/ld+json">
+{{ dict
+  "@context" "https://schema.org"
+  "@type" "Organization"
+  "name" $seo.name
+  "url" $seo.url
+  "logo" ((partial "utils/image-src.html" $seo.logoSource) | absURL)
+  "description" $seo.description
+| jsonify (dict "indent" "  ") | safeJS }}
+</script>

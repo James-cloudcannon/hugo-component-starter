@@ -1,0 +1,80 @@
+  @layer page-sections {
+    .main-nav {
+      background-color: var(--color-bg);
+      padding-block: 0;
+      position: sticky;
+      top: 0;
+      z-index: var(--layer-2);
+
+      .desktop-main-nav,
+      .desktop-button-group.button-group {
+        @container (max-width: 768px) {
+          display: none;
+        }
+      }
+
+      .nav-hamburger.mobile-button {
+        @container (min-width: 769px) {
+          display: none;
+        }
+      }
+
+      > .outer-content > .content {
+        align-items: center;
+        container-type: inline-size;
+        display: flex;
+        flex-wrap: wrap;
+        gap: var(--spacing-md);
+        height: 5rem;
+
+        > .main-nav-logo-link {
+          align-items: center;
+          display: flex;
+          flex: 0 1 min(11rem, 100%);
+          min-width: 0;
+          width: min(11rem, 100%);
+        }
+
+        > .main-nav-logo-link > .main-nav-logo {
+          display: flex;
+          margin-top: 0 !important;
+          max-width: none;
+          width: 100%;
+        }
+
+        > .main-nav-logo-link > .main-nav-logo > .image-inner {
+          width: 100%;
+        }
+
+        > .main-nav-logo-link > .main-nav-logo picture {
+          display: block;
+          width: 100%;
+        }
+
+        > .main-nav-logo-link > .main-nav-logo img,
+        > .main-nav-logo-link > .main-nav-logo svg {
+          display: block;
+          height: 2rem;
+          max-width: 100%;
+          width: auto;
+        }
+
+        .button-group {
+          margin-top: 0;
+        }
+      }
+
+      > .outer-content > .content > .nav-end {
+        align-items: center;
+        display: flex;
+        flex-shrink: 0;
+        gap: var(--spacing-md);
+        justify-content: flex-end;
+        margin-left: auto;
+
+        > .button-group {
+          container-type: normal;
+        }
+      }
+    }
+  }

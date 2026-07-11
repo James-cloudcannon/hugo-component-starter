@@ -1,0 +1,18 @@
+{{- $buttonSections := .buttonSections | default slice -}}
+{{- if or ._component (gt (len $buttonSections) 0) -}}
+  {{- $direction := .direction | default "row" -}}
+  {{- $alignmentHorizontal := .alignmentHorizontal | default "start" -}}
+  {{- $useDefault := eq true (.useDefaultEditableBinding | default false) -}}
+  {{- $effectiveChildrenProp := index . "data-children-prop" | default (cond $useDefault "buttonSections" "") -}}
+  {{- $id := .id | default "" -}}
+  {{- if and (eq $id "") .label -}}
+    {{- $id = trim (replaceRE "[^a-z0-9]+" "-" (lower .label)) "-" -}}
+  {{- end -}}
+  {{- $alignMap := dict "start" "align-start" "center" "align-center" "end" "align-end" -}}
+  {{- $alignClass := index $alignMap $alignmentHorizontal | default "align-start" -}}
+  <div class="button-group{{ with .class }} {{ . }}{{ end }}"{{ with $id }} id="{{ . }}"{{ end }}>
+    <div class="button-group__items {{ cond (eq $direction "column") "column" "row" }} {{ $alignClass }}"{{ if ne $effectiveChildrenProp "" }} data-editable="array" data-prop="{{ $effectiveChildrenProp }}"{{ end }}>
+      {{ with .buttonSections }}{{ partial "utils/render-blocks.html" . }}{{ end }}
+    </div>
+  </div>
+{{- end -}}

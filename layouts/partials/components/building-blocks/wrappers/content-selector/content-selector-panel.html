@@ -1,0 +1,48 @@
+{{- $title := .title | default "" -}}
+{{- $subtext := .subtext | default "" -}}
+{{- $iconName := .iconName | default "" -}}
+{{- $iconColor := .iconColor | default "default" -}}
+{{- $contentSections := .contentSections | default slice -}}
+{{- $checked := not (not .checked) -}}
+{{- $groupName := .groupName | default "content-selector-tabs" -}}
+{{- $navigationPosition := .navigationPosition | default "start" -}}
+{{- $content := .content | default "" -}}
+{{- $childrenProp := "" -}}
+{{- with index . "data-children-prop" -}}{{- $childrenProp = . -}}{{- end -}}
+{{- if and (eq $childrenProp "") .useDefaultEditableBinding -}}{{- $childrenProp = "contentSections" -}}{{- end -}}
+{{- $uid := 0 -}}
+{{- with page -}}
+  {{- $uid = .Store.Get "contentSelectorPanelCount" | default 0 -}}
+  {{- .Store.Set "contentSelectorPanelCount" (add $uid 1) -}}
+{{- end -}}
+{{- $tabId := printf "tab-%v" $uid -}}
+{{- $panelId := printf "panel-%v" $uid -}}
+{{- $tabLabelId := printf "tablabel-%v" $uid -}}
+{{- $alignment := cond (eq $navigationPosition "top") "center" "start" -}}
+<div class="content-selector-item"{{ with index . "data-editable" }} data-editable="{{ . }}"{{ end }}>
+  <input type="radio" name="{{ $groupName }}" id="{{ $tabId }}" class="content-selector-input"{{ if $checked }} checked{{ end }} autocomplete="off" />
+  <label class="content-selector-tab" id="{{ $tabLabelId }}" for="{{ $tabId }}" role="tab" aria-controls="{{ $panelId }}" aria-selected="{{ $checked }}" tabindex="0">
+    {{ partial "components/building-blocks/core-elements/heading/heading.html" (dict
+      "text" $title
+      "level" "h3"
+      "size" "sm"
+      "iconName" $iconName
+      "iconColor" $iconColor
+      "alignmentHorizontal" $alignment
+      "class" "content-selector-tab-heading"
+    ) }}
+    {{- if ne $subtext "" }}
+      <span class="content-selector-tab-subtext align-{{ $alignment }}">{{ $subtext }}</span>
+    {{- end }}
+    {{ partial "components/building-blocks/core-elements/icon/icon.html" (dict "name" "chevron-down" "size" "none" "class" "content-selector-tab-chevron") }}
+  </label>
+  <div class="content-selector-panel" id="{{ $panelId }}" role="tabpanel" aria-labelledby="{{ $tabLabelId }}" aria-hidden="{{ not $checked }}">
+    <div class="content-selector-panel-content"{{ if ne $childrenProp "" }} data-editable="array" data-prop="{{ $childrenProp }}"{{ end }}>
+      {{- if ne $content "" -}}
+        {{ $content | safeHTML }}
+      {{- else -}}
+        {{ partial "utils/render-blocks.html" $contentSections }}
+      {{- end -}}
+    </div>
+  </div>
+</div>

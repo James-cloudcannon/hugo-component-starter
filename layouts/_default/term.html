@@ -1,0 +1,38 @@
+{{ define "main" }}
+  {{- $paginator := .Paginator -}}
+  {{- $termSlug := partial "utils/slugify.html" .Title -}}
+  {{- $displayTag := .Title -}}
+  {{- $found := false -}}
+  {{- range first 1 $paginator.Pages -}}
+    {{- range .Params.tags -}}
+      {{- $tag := trim . " " -}}
+      {{- if and (not $found) (eq (partial "utils/slugify.html" $tag) $termSlug) -}}
+        {{- $displayTag = $tag -}}
+        {{- $found = true -}}
+      {{- end -}}
+    {{- end -}}
+  {{- end -}}
+  <main data-pagefind-ignore="all">
+    {{ with site.GetPage "/blog" }}
+      {{ partial "utils/page-sections.html" (dict "page" .) }}
+    {{ end }}
+    <div data-pagefind-ignore>
+      {{ $grid := partial "utils/blog-post-listing-grid.html" (dict
+        "paginator" $paginator
+        "emptyMessage" "No posts with this tag."
+        "tagBreadcrumb" (dict
+          "allPostsHref" "/blog/"
+          "currentLabel" $displayTag
+        )
+      ) }}
+      {{ partial "components/page-sections/builders/custom-section/custom-section.html" (dict
+        "maxContentWidth" "2xl"
+        "paddingHorizontal" "lg"
+        "paddingVertical" "none"
+        "colorScheme" "inherit"
+        "backgroundColor" "base"
+        "content" $grid
+      ) }}
+    </div>
+  </main>
+{{ end }}

@@ -1,0 +1,62 @@
+{{- $logoSource := .logoSource -}}
+{{- $logoAlternateSource := .logoAlternateSource -}}
+{{- $logoAlt := .logoAlt | default "logo" -}}
+{{- $navData := .navData | default slice -}}
+{{- $buttonSections := .buttonSections | default slice -}}
+{{- $themeToggle := .themeToggle | default false -}}
+{{- $mobileNavData := $navData -}}
+{{- range $button := $buttonSections -}}
+  {{- $mobileNavData = $mobileNavData | append (dict
+    "name" ($button.text | default "Button")
+    "path" (or $button.link $button.href "#")
+    "children" slice
+  ) -}}
+{{- end -}}
+{{- $csOpen := "components/page-sections/builders/custom-section/custom-section-open.html" -}}
+{{- $csClose := "components/page-sections/builders/custom-section/custom-section-close.html" -}}
+{{- $hasCustomSection := and (templates.Exists (printf "partials/%s" $csOpen)) (templates.Exists (printf "partials/%s" $csClose)) -}}
+{{- if $hasCustomSection -}}
+  {{- partial $csOpen (dict
+    "maxContentWidth" "2xl"
+    "paddingHorizontal" "lg"
+    "paddingVertical" "none"
+    "class" (trim (printf "main-nav %s" (.class | default "")) " ")
+  ) -}}
+{{- end }}
+<a href="/" class="main-nav-logo-link">
+  {{- partial "components/building-blocks/core-elements/image/image.html" (dict
+    "source" $logoSource
+    "alternateSource" $logoAlternateSource
+    "class" "main-nav-logo"
+    "alt" $logoAlt
+  ) -}}
+</a>
+<div class="nav-end">
+  {{ partial "components/navigation/bar/bar.html" (dict "navData" $navData "class" "desktop-main-nav") }}
+  {{- if $themeToggle }}{{ partial "components/navigation/theme-toggle/theme-toggle.html" (dict) }}{{ end }}
+  {{- if gt (len $buttonSections) 0 }}
+    <div class="button-group desktop-button-group">
+      <div class="button-group__items row align-start">
+        {{- range $block := $buttonSections -}}
+          {{- with $block._component -}}
+            {{- $segments := split . "/" -}}
+            {{- $path := printf "components/%s/%s.html" . (index $segments (sub (len $segments) 1)) -}}
+            {{- if templates.Exists (printf "partials/%s" $path) -}}
+              {{- partial $path $block -}}
+            {{- end -}}
+          {{- end -}}
+        {{- end }}
+      </div>
+    </div>
+  {{- end }}
+</div>
+{{ partial "components/navigation/mobile/mobile.html" (dict
+  "logoSource" $logoSource
+  "logoAlternateSource" $logoAlternateSource
+  "logoAlt" $logoAlt
+  "navData" $mobileNavData
+  "class" "mobile-main-nav"
+) }}
+{{- if $hasCustomSection -}}
+  {{- partial $csClose (dict) -}}
+{{- end -}}

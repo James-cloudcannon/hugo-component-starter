@@ -1,0 +1,2 @@
+{{- $slug := trim (replaceRE "[^a-z0-9]+" "-" (lower (printf "%v" .))) "-" -}}
+{{- return $slug -}}

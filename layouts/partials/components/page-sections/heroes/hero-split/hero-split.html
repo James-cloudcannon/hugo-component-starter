@@ -1,0 +1,62 @@
+{{- $eyebrow := .eyebrow | default "" -}}
+{{- $heading := .heading | default "" -}}
+{{- $subtext := .subtext | default "" -}}
+{{- $imageSource := .imageSource | default "" -}}
+{{- $imageAlt := .imageAlt | default "" -}}
+{{- $imageAspectRatio := .imageAspectRatio | default "none" -}}
+{{- $buttonSections := .buttonSections | default slice -}}
+{{- $reverse := eq true (.reverse | default false) -}}
+{{- $firstContent := partial "components/building-blocks/core-elements/simple-text/simple-text.html" (dict
+  "class" "eyebrow"
+  "data-prop" "eyebrow"
+  "text" $eyebrow
+) -}}
+{{- $firstContent = print $firstContent (partial "components/building-blocks/core-elements/heading/heading.html" (dict
+  "level" "h1"
+  "size" "2xl"
+  "data-prop" "heading"
+  "text" $heading
+)) -}}
+{{- $firstContent = print $firstContent (partial "components/building-blocks/core-elements/text/text.html" (dict
+  "class" "subtext"
+  "data-prop" "subtext"
+  "text" $subtext
+)) -}}
+{{- $firstContent = print $firstContent (partial "components/building-blocks/wrappers/button-group/button-group.html" (dict
+  "class" "buttons-container"
+  "buttonSections" $buttonSections
+  "data-children-prop" "buttonSections"
+)) -}}
+{{- $secondContent := partial "components/building-blocks/core-elements/image/image.html" (dict
+  "source" $imageSource
+  "alt" $imageAlt
+  "rounded" true
+  "aspectRatio" $imageAspectRatio
+  "data-prop-src" "imageSource"
+  "data-prop-alt" "imageAlt"
+  "priority" true
+) -}}
+{{- $content := partial "components/page-sections/shared/split-slot.html" (dict
+  "distributionMode" "flexible-fixed"
+  "fixedWidth" "400"
+  "alignmentVertical" "center"
+  "reverse" $reverse
+  "minSplitWidth" 800
+  "gap" "2xl"
+  "class" "hero-split"
+  "firstContent" $firstContent
+  "secondContent" $secondContent
+) -}}
+{{ partial "components/page-sections/builders/custom-section/custom-section.html" (dict
+  "class" (trim (printf "hero %s" (.class | default "")) " ")
+  "label" .sectionLabel
+  "id" .id
+  "maxContentWidth" (.maxContentWidth | default "xl")
+  "paddingHorizontal" (.paddingHorizontal | default "lg")
+  "paddingVertical" (.paddingVertical | default "4xl")
+  "colorScheme" (.colorScheme | default "inherit")
+  "backgroundColor" .backgroundColor
+  "background" .background
+  "useDefaultEditableBinding" (.useDefaultEditableBinding | default false)
+  "content" $content
+) }}

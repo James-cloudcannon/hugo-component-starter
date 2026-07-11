@@ -1,0 +1,26 @@
+baseURL = ''
+languageCode = 'en'
+title = 'Hugo Component Starter'
+disableKinds = ['RSS', 'taxonomy']
+summaryLength = 30
+
+[pagination]
+pagerSize = 12
+
+[taxonomies]
+tag = 'tags'
+
+[permalinks.term]
+tags = '/blog/tag/:slug/'
+
+[markup.goldmark.renderer]
+unsafe = true
+
+[params]
+ENV_CLIENT = false
+
+[outputs]
+home = ['HTML']
+section = ['HTML']
+taxonomy = ['HTML']
+term = ['HTML']

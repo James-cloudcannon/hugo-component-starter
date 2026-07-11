@@ -1,0 +1,64 @@
+{{- $links := .links | default slice -}}
+{{- $socials := .socials | default slice -}}
+{{- $footerText := .footerText | default "" -}}
+{{- $logoSource := .logoSource -}}
+{{- $logoAlternateSource := .logoAlternateSource -}}
+{{- $logoAlt := .logoAlt -}}
+{{- $csOpen := "components/page-sections/builders/custom-section/custom-section-open.html" -}}
+{{- $csClose := "components/page-sections/builders/custom-section/custom-section-close.html" -}}
+{{- $hasCustomSection := and (templates.Exists (printf "partials/%s" $csOpen)) (templates.Exists (printf "partials/%s" $csClose)) -}}
+<footer class="footer">
+  {{- if $hasCustomSection -}}
+    {{- partial $csOpen (dict
+      "maxContentWidth" "2xl"
+      "paddingHorizontal" "md"
+      "paddingVertical" "2xl"
+    ) -}}
+  {{- end }}
+  <div class="footer-content">
+    <div class="content-container">
+      {{- partial "components/building-blocks/core-elements/image/image.html" (dict
+        "source" $logoSource
+        "alternateSource" $logoAlternateSource
+        "alt" $logoAlt
+        "class" "footer-logo"
+      ) -}}
+    </div>
+    <div class="content-container">
+      {{ partial "components/navigation/bar/bar.html" (dict "navData" $links) }}
+    </div>
+  </div>
+
+  {{ partial "components/building-blocks/core-elements/divider/divider.html" (dict) }}
+
+  <div class="footer-content">
+    <div class="content-container">
+      {{- partial "components/building-blocks/core-elements/text/text.html" (dict
+        "class" "footer-legal-text"
+        "text" $footerText
+      ) -}}
+    </div>
+    <div class="content-container">
+      <div class="button-group">
+        <div class="button-group__items row align-end">
+          {{- range $social := $socials -}}
+            {{- $icon := $social.icon | default "" -}}
+            {{- partial "components/building-blocks/core-elements/button/button.html" (dict
+              "variant" "ghost"
+              "size" "lg"
+              "iconName" $icon
+              "link" $social.link
+              "hideText" true
+              "aria-label" ($social.label | default (printf "Visit our %s page" (replaceRE "^.*/" "" $icon)))
+              "target" "_blank"
+              "rel" "noopener noreferrer"
+            ) -}}
+          {{- end }}
+        </div>
+      </div>
+    </div>
+  </div>
+  {{- if $hasCustomSection -}}
+    {{- partial $csClose (dict) -}}
+  {{- end }}
+</footer>

@@ -1,0 +1,25 @@
+{{- $text := .text | default "Submit" -}}
+{{- $variant := .variant | default "primary" -}}
+{{- $size := .size | default "md" -}}
+{{- $iconColor := .iconColor | default "default" -}}
+{{- $iconPosition := .iconPosition | default "before" -}}
+{{- $hideText := .hideText | default false -}}
+{{- $disabled := .disabled | default false -}}
+{{- $class := "submit" -}}
+{{- with .class -}}
+  {{- $class = printf "submit %s" . -}}
+{{- end -}}
+{{ partial "components/building-blocks/core-elements/button/button.html" (dict
+  "element" "button"
+  "type" "submit"
+  "text" $text
+  "variant" $variant
+  "size" $size
+  "iconName" .iconName
+  "iconColor" $iconColor
+  "iconPosition" $iconPosition
+  "hideText" $hideText
+  "disabled" $disabled
+  "data-prop" "text"
+  "class" $class
+) }}

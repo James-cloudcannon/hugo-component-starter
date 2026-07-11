@@ -1,0 +1,17 @@
+  @layer components {
+    .bento-box-item {
+      container-type: inline-size;
+
+      > .bento-box-item-content {
+        height: 100%;
+      }
+
+      > .bento-box-item-content > *:only-child {
+        height: 100%;
+      }
+
+      > .bento-box-item-content > *:first-child {
+        margin-top: 0 !important;
+      }
+    }
+  }

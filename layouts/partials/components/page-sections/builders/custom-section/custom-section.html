@@ -1,0 +1,7 @@
+{{- partial "components/page-sections/builders/custom-section/custom-section-open.html" . -}}
+{{- if isset . "content" -}}
+  {{ .content | safeHTML }}
+{{- else -}}
+  {{ with .contentSections }}{{ partial "utils/render-blocks.html" . }}{{ end }}
+{{- end -}}
+{{- partial "components/page-sections/builders/custom-section/custom-section-close.html" . -}}

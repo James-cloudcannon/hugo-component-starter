@@ -1,0 +1,5 @@
+  @layer components {
+    .accordion {
+      margin-top: var(--spacing-lg);
+    }
+  }

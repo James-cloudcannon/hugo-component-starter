@@ -1,0 +1,55 @@
+{{- $eyebrow := .eyebrow | default "" -}}
+{{- $heading := .heading | default "" -}}
+{{- $subtext := .subtext | default "" -}}
+{{- $features := .features | default slice -}}
+{{- $alignmentHorizontal := .alignmentHorizontal | default "center" -}}
+{{- $featureItems := slice -}}
+{{- range $feature := $features -}}
+  {{- $extras := dict
+    "data-id" "page-sections/features/feature-grid/feature-item"
+    "data-editable" "array-item"
+  -}}
+  {{- $featureItems = $featureItems | append (partial "components/page-sections/features/feature-grid/feature-item.html" (merge $extras $feature)) -}}
+{{- end -}}
+{{- $content := partial "components/building-blocks/core-elements/simple-text/simple-text.html" (dict
+  "alignmentHorizontal" $alignmentHorizontal
+  "class" "eyebrow"
+  "data-prop" "eyebrow"
+  "text" $eyebrow
+) -}}
+{{- $content = print $content (partial "components/building-blocks/core-elements/heading/heading.html" (dict
+  "level" "h2"
+  "size" "lg"
+  "alignmentHorizontal" $alignmentHorizontal
+  "data-prop" "heading"
+  "text" $heading
+)) -}}
+{{- $content = print $content (partial "components/building-blocks/core-elements/text/text.html" (dict
+  "class" "feature-grid-subtext"
+  "alignmentHorizontal" $alignmentHorizontal
+  "data-prop" "subtext"
+  "text" $subtext
+)) -}}
+{{- $content = print $content (partial "components/building-blocks/wrappers/grid/grid.html" (dict
+  "_component" (._component | default "")
+  "gap" "lg"
+  "minItemWidth" "360"
+  "maxItemWidth" "400"
+  "class" "feature-grid-grid"
+  "data-children-prop" "features"
+  "content" (print (delimit $featureItems ""))
+)) -}}
+{{ partial "components/page-sections/builders/custom-section/custom-section.html" (dict
+  "class" (trim (printf "feature-grid %s" (.class | default "")) " ")
+  "label" .sectionLabel
+  "id" .id
+  "maxContentWidth" (.maxContentWidth | default "2xl")
+  "paddingHorizontal" (.paddingHorizontal | default "lg")
+  "paddingVertical" (.paddingVertical | default "4xl")
+  "colorScheme" (.colorScheme | default "inherit")
+  "lockColorScheme" .lockColorScheme
+  "backgroundColor" .backgroundColor
+  "background" .background
+  "useDefaultEditableBinding" (.useDefaultEditableBinding | default false)
+  "content" $content
+) }}
