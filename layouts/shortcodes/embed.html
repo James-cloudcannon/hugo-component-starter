@@ -1,0 +1,6 @@
+{{- $s := newScratch -}}
+{{- $s.SetInMap "props" "html" (trim .Inner "\n\r") -}}
+{{- range $k, $v := .Params -}}
+  {{- $s.SetInMap "props" $k $v -}}
+{{- end -}}
+{{ partial "components/building-blocks/core-elements/embed/embed.html" ($s.Get "props") }}

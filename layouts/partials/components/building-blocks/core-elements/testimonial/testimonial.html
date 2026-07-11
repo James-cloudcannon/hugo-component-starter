@@ -10,7 +10,14 @@
 <blockquote class="testimonial{{ with .class }} {{ . }}{{ end }}">
   <div class="testimonial-inner alignment-{{ $alignmentHorizontal }}">
     <div class="quote"{{ if $isEditable }} data-editable="text" data-prop="{{ $dataProp }}"{{ end }}>
-      {{- with .text }}{{ . | markdownify }}{{ end -}}
+      {{- with .text -}}
+        {{- $html := . | markdownify -}}
+        {{- if strings.Contains $html "<p" -}}
+          {{- $html -}}
+        {{- else -}}
+          <p>{{ $html }}</p>
+        {{- end -}}
+      {{- end -}}
     </div>
     <div class="author">
       {{ partial "components/building-blocks/core-elements/image/image.html" (dict "source" $authorImage "alt" $authorName "width" 100 "height" 100 "class" "author-image" "data-prop-src" "authorImage" "data-prop-alt" "authorName") }}

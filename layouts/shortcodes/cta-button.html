@@ -1,0 +1,8 @@
+{{- $s := newScratch -}}
+{{- range $k, $v := .Params -}}
+  {{- $s.SetInMap "button" $k $v -}}
+{{- end -}}
+{{- $s.SetInMap "button" "_component" "building-blocks/core-elements/button" -}}
+{{- with .Parent -}}
+  {{- .Scratch.Add "buttonSections" (slice ($s.Get "button")) -}}
+{{- end -}}

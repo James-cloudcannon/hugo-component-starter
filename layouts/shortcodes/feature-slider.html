@@ -1,0 +1,7 @@
+{{- $_ := .Inner -}}
+{{- $s := newScratch -}}
+{{- range $k, $v := .Params -}}
+  {{- $s.SetInMap "props" $k $v -}}
+{{- end -}}
+{{- $s.SetInMap "props" "slides" (.Scratch.Get "slides" | default slice) -}}
+{{ partial "components/page-sections/features/feature-slider/feature-slider.html" ($s.Get "props") }}

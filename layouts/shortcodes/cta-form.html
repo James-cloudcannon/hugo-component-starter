@@ -1,0 +1,10 @@
+{{- $blocks := slice -}}
+{{- with trim .Inner " \n\r\t" -}}
+  {{- $blocks = . | transform.Unmarshal -}}
+{{- end -}}
+{{- $s := newScratch -}}
+{{- range $k, $v := .Params -}}
+  {{- $s.SetInMap "props" $k $v -}}
+{{- end -}}
+{{- $s.SetInMap "props" "formBlocks" $blocks -}}
+{{ partial "components/page-sections/ctas/cta-form/cta-form.html" ($s.Get "props") }}

@@ -1,0 +1,8 @@
+{{- $s := newScratch -}}
+{{- $s.SetInMap "item" "title" (.Get "title" | default "") -}}
+{{- range $k, $v := .Params -}}
+  {{- $s.SetInMap "item" $k $v -}}
+{{- end -}}
+{{- with .Parent -}}
+  {{- .Scratch.Add "features" (slice ($s.Get "item")) -}}
+{{- end -}}

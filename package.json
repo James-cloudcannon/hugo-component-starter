@@ -5,7 +5,7 @@
   "description": "Component starter template for Hugo with CloudCannon editable regions",
   "scripts": {
     "dev": "npm run build:live-editing && hugo server -D --watch",
-    "build:live-editing": "node node_modules/@cloudcannon/editable-regions/integrations/hugo/cli.mjs --goldmark-unsafe --extra-dir assets/icons",
+    "build:live-editing": "node node_modules/@cloudcannon/editable-regions/integrations/hugo/cli.mjs --goldmark-unsafe --extra-dir assets/icons --extra-dir layouts/partials/utils --extra-dir layouts/shortcodes",
     "build": "npm run build:live-editing && hugo --destination public --baseURL /",
     "update:editable-regions": "npm pack ../editable-regions && npm i ./cloudcannon-editable-regions-0.0.0.tgz && npm run build:live-editing"
   },
@@ -20,6 +20,7 @@
   },
   "devDependencies": {
     "@fontsource-variable/inter": "^5.2.8",
-    "@fontsource-variable/raleway": "^5.2.8"
+    "@fontsource-variable/raleway": "^5.2.8",
+    "hugo-extended": "^0.147.6"
   }
 }

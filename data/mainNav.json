@@ -1,6 +1,6 @@
 {
-  "logoSource": "/src/assets/images/component-docs/acs-logo.svg",
-  "logoAlternateSource": "/src/assets/images/component-docs/acs-logo-dark.svg",
+  "logoSource": "/assets/images/component-docs/acs-logo.svg",
+  "logoAlternateSource": "/assets/images/component-docs/acs-logo-dark.svg",
   "logoAlt": "Astro Component Starter",
   "themeToggle": true,
   "navData": [

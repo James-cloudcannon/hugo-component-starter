@@ -1,0 +1,5 @@
+pageSections:
+  id_key: _component
+  style: modal
+  values_from_glob:
+    - /layouts/partials/components/page-sections/**/*.cloudcannon.structure-value.yml

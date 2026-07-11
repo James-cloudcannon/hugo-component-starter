@@ -1,0 +1,7 @@
+{{- $_ := .Inner -}}
+{{- $s := newScratch -}}
+{{- range $k, $v := .Params -}}
+  {{- $s.SetInMap "props" $k $v -}}
+{{- end -}}
+{{- $s.SetInMap "props" "teamMembers" (.Scratch.Get "teamMembers" | default slice) -}}
+{{ partial "components/page-sections/people/team-grid/team-grid.html" ($s.Get "props") }}

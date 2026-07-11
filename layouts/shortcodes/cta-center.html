@@ -1,0 +1,7 @@
+{{- $_ := .Inner -}}
+{{- $s := newScratch -}}
+{{- range $k, $v := .Params -}}
+  {{- $s.SetInMap "props" $k $v -}}
+{{- end -}}
+{{- $s.SetInMap "props" "buttonSections" (.Scratch.Get "buttonSections" | default slice) -}}
+{{ partial "components/page-sections/ctas/cta-center/cta-center.html" ($s.Get "props") }}

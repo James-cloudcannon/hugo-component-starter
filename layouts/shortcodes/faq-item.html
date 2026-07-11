@@ -1,0 +1,13 @@
+{{- $s := newScratch -}}
+{{- $s.SetInMap "item" "title" (.Get "title" | default "") -}}
+{{- $s.SetInMap "item" "contentSections" slice -}}
+{{- range $k, $v := .Params -}}
+  {{- if eq $k "text" -}}
+    {{- $s.SetInMap "item" "contentSections" (slice (dict "_component" "building-blocks/core-elements/text" "text" $v "size" "md")) -}}
+  {{- else -}}
+    {{- $s.SetInMap "item" $k $v -}}
+  {{- end -}}
+{{- end -}}
+{{- with .Parent -}}
+  {{- .Scratch.Add "items" (slice ($s.Get "item")) -}}
+{{- end -}}

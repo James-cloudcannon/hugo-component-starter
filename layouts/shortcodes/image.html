@@ -1,0 +1,6 @@
+{{- $s := newScratch -}}
+{{- $s.SetInMap "props" "source" (.Get "source" | default "") -}}
+{{- range $k, $v := .Params -}}
+  {{- $s.SetInMap "props" $k $v -}}
+{{- end -}}
+{{ partial "components/building-blocks/core-elements/image/image.html" ($s.Get "props") }}

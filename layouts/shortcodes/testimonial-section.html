@@ -1,0 +1,6 @@
+{{- $s := newScratch -}}
+{{- $s.SetInMap "props" "text" (.Get "text" | default "") -}}
+{{- range $k, $v := .Params -}}
+  {{- $s.SetInMap "props" $k $v -}}
+{{- end -}}
+{{ partial "components/page-sections/people/testimonial-section/testimonial-section.html" ($s.Get "props") }}

@@ -1,0 +1,8 @@
+{{- $s := newScratch -}}
+{{- $s.SetInMap "item" "name" (.Get "name" | default "") -}}
+{{- range $k, $v := .Params -}}
+  {{- $s.SetInMap "item" $k $v -}}
+{{- end -}}
+{{- with .Parent -}}
+  {{- .Scratch.Add "teamMembers" (slice ($s.Get "item")) -}}
+{{- end -}}

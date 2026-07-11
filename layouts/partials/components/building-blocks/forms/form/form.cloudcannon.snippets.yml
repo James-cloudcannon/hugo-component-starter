@@ -1,0 +1,30 @@
+form:
+  inline: false
+  preview:
+    text:
+      - Form
+    subtext:
+      - key: action
+    icon: checklist_rtl
+  snippet: "{{< form [[args]] >}}[[form_blocks]]{{< /form >}}"
+  params:
+    args:
+      parser: key_values
+      options:
+        format:
+          ref: hugo_shortcode_format
+        models:
+          - editor_key: action
+            type: string
+            optional: true
+            remove_empty: true
+    form_blocks:
+      parser: argument
+      options:
+        model:
+          editor_key: formBlocks
+          type: array
+        format:
+          ref: json_flow_format
+  _inputs_from_glob:
+    - /layouts/partials/components/building-blocks/forms/form/form.cloudcannon.inputs.yml

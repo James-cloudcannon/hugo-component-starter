@@ -16,6 +16,12 @@ tags = '/blog/tag/:slug/'
 [markup.goldmark.renderer]
 unsafe = true
 
+[module]
+[[module.mounts]]
+source = 'layouts'
+target = 'layouts'
+excludeFiles = ['**/*.yml']
+
 [params]
 ENV_CLIENT = false
 

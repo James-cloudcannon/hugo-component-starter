@@ -1,0 +1,7 @@
+{{- $_ := .Inner -}}
+{{- $s := newScratch -}}
+{{- range $k, $v := .Params -}}
+  {{- $s.SetInMap "props" $k $v -}}
+{{- end -}}
+{{- $s.SetInMap "props" "buttonSections" (.Scratch.Get "buttonSections" | default slice) -}}
+{{ partial "components/page-sections/features/feature-split/feature-split.html" ($s.Get "props") }}

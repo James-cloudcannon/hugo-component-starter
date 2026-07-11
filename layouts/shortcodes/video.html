@@ -1,0 +1,6 @@
+{{- $s := newScratch -}}
+{{- $s.SetInMap "props" "type" (.Get "type" | default "") -}}
+{{- range $k, $v := .Params -}}
+  {{- $s.SetInMap "props" $k $v -}}
+{{- end -}}
+{{ partial "components/building-blocks/core-elements/video/video.html" ($s.Get "props") }}

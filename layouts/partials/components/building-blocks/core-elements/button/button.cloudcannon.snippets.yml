@@ -1,0 +1,51 @@
+ctaButton:
+  hidden: true
+  inline: false
+  preview:
+    text:
+      - key: text
+      - Button
+    subtext:
+      - key: link
+    icon: variables
+  snippet: "{{< cta-button [[button_args]] >}}"
+  params:
+    button_args:
+      parser: key_values
+      options:
+        format:
+          ref: hugo_shortcode_format
+        models:
+          - editor_key: text
+            type: string
+            optional: true
+            remove_empty: true
+          - editor_key: link
+            type: string
+            optional: true
+            remove_empty: true
+          - editor_key: variant
+            type: string
+            optional: true
+            remove_empty: true
+          - editor_key: size
+            type: string
+            optional: true
+            remove_empty: true
+          - editor_key: iconName
+            type: string
+            optional: true
+            remove_empty: true
+          - editor_key: iconColor
+            type: string
+            optional: true
+            remove_empty: true
+          - editor_key: iconPosition
+            type: string
+            optional: true
+            remove_empty: true
+          - editor_key: hideText
+            type: boolean
+            optional: true
+  _inputs_from_glob:
+    - /layouts/partials/components/building-blocks/core-elements/button/button.cloudcannon.inputs.yml

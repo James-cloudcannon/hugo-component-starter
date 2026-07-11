@@ -1,0 +1,7 @@
+{{- $_ := .Inner -}}
+{{- $s := newScratch -}}
+{{- range $k, $v := .Params -}}
+  {{- $s.SetInMap "props" $k $v -}}
+{{- end -}}
+{{- $s.SetInMap "props" "items" (.Scratch.Get "items" | default slice) -}}
+{{ partial "components/page-sections/info-blocks/faq-section/faq-section.html" ($s.Get "props") }}

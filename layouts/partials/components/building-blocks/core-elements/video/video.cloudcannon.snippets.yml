@@ -1,0 +1,76 @@
+video:
+  template: hugo_shortcode_named_args
+  inline: false
+  preview:
+    text:
+      - template: Video - {type}
+      - Video
+    subtext:
+      - key: title
+    icon: videocam
+  definitions:
+    shortcode_name: video
+    named_args:
+      - editor_key: type
+        type: string
+        optional: true
+        remove_empty: true
+      - editor_key: title
+        type: string
+        optional: true
+        remove_empty: true
+      - editor_key: videoId
+        type: string
+        optional: true
+        remove_empty: true
+      - editor_key: source
+        type: string
+        optional: true
+        remove_empty: true
+      - editor_key: thumbnail
+        type: string
+        optional: true
+        remove_empty: true
+  _inputs:
+    type:
+      type: select
+      options:
+        values:
+          - id: youtube
+            name: YouTube
+          - id: vimeo
+            name: Vimeo
+          - id: local-source
+            name: Local Source
+    title:
+      type: text
+      comment: Used for externally hosted videos - The video title provides accessibility information for assistive technologies (like screen readers) and can display a tooltip when a user hovers over the video.
+    videoId:
+      type: text
+      comment: Used for externally hosted videos - Enter the YouTube or Vimeo video ID.
+    source:
+      type: file
+      label: Video Source
+      comment: Used for locally hosted videos - Select a video file; matching sibling formats with the same filename are added as additional sources automatically.
+      options:
+        accepts_mime_types:
+          - video/mp4
+          - video/webm
+          - video/ogg
+        paths:
+          uploads: static/videos
+          static: static
+    thumbnail:
+      type: image
+      comment: Poster image before the video plays. Use /assets/images/... like the Image component (optimized at build time), or a public or absolute URL.
+      options:
+        accepts_mime_types:
+          - image/jpeg
+          - image/png
+          - image/webp
+        paths:
+          uploads: assets/images
+          static: ""
+        resize_style: contain
+        width: 1920
+        height: 1080
