@@ -55,32 +55,6 @@ pageSections:
       stays easy to use as your site grows.The Component Starter takes full
       advantage of Astro's zero-JS-by-default approach. You get fast pages,
       simple routing, and a component system that stays easy to use as your site
-      grows.The Component Starter takes full advantage of Astro's
-      zero-JS-by-default approach. You get fast pages, simple routing, and a
-      component system that stays easy to use as your site grows.The Component
-      Starter takes full advantage of Astro's zero-JS-by-default approach. You
-      get fast pages, simple routing, and a component system that stays easy to
-      use as your site grows.The Component Starter takes full advantage of
-      Astro's zero-JS-by-default approach. You get fast pages, simple routing,
-      and a component system that stays easy to use as your site grows.The
-      Component Starter takes full advantage of Astro's zero-JS-by-default
-      approach. You get fast pages, simple routing, and a component system that
-      stays easy to use as your site grows.The Component Starter takes full
-      advantage of Astro's zero-JS-by-default approach. You get fast pages,
-      simple routing, and a component system that stays easy to use as your site
-      grows.The Component Starter takes full advantage of Astro's
-      zero-JS-by-default approach. You get fast pages, simple routing, and a
-      component system that stays easy to use as your site grows.The Component
-      Starter takes full advantage of Astro's zero-JS-by-default approach. You
-      get fast pages, simple routing, and a component system that stays easy to
-      use as your site grows.The Component Starter takes full advantage of
-      Astro's zero-JS-by-default approach. You get fast pages, simple routing,
-      and a component system that stays easy to use as your site grows.The
-      Component Starter takes full advantage of Astro's zero-JS-by-default
-      approach. You get fast pages, simple routing, and a component system that
-      stays easy to use as your site grows.The Component Starter takes full
-      advantage of Astro's zero-JS-by-default approach. You get fast pages,
-      simple routing, and a component system that stays easy to use as your site
       grows.
     buttonSections: []
     imageSource: /assets/images/component-docs/website-feature.svg
@@ -276,29 +250,4 @@ pageSections:
       imageAlt: ''
       overlay: 0
     rounded: false
-  - _component: page-sections/people/team-grid
-    sectionLabel: ''
-    eyebrow: Our team
-    heading: Meet the team
-    subtext: Get to know the people behind our work.
-    teamMembers:
-      - name: Team member name
-        role: Job title
-        bio: Brief bio or description of the team member.
-        imageSource: /assets/images/component-docs/profile.jpg
-        imageAlt: Team member photo
-    maxContentWidth: md
-    paddingHorizontal: lg
-    paddingVertical: 4xl
-    colorScheme: dark
-    backgroundColor: accent
-    background:
-      type: image
-      positionVertical: top
-      positionHorizontal: center
-      priority: false
-      imageSource: ''
-      imageAlt: ''
-      videoSource:
-      overlay: 0
 ---
